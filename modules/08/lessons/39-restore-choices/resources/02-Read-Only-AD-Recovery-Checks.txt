@@ -1,0 +1,38 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 39: Restore choices
+Resource: Read-Only AD Recovery Checks
+Purpose: Collect decision evidence without starting or modifying a recovery operation.
+
+# Run in an elevated Windows PowerShell session.
+# These commands are read-only, but review and adapt names and paths for your lab.
+
+Import-Module ActiveDirectory
+
+# Inventory writable and read-only domain controllers.
+Get-ADDomainController -Filter * |
+    Select-Object HostName, IsReadOnly, Site, OperatingSystem
+
+# Check whether Active Directory Recycle Bin has an enabled scope.
+Get-ADOptionalFeature -Identity 'Recycle Bin Feature' |
+    Select-Object Name, EnabledScopes
+
+# Search for the supplied deleted group without restoring it.
+Get-ADObject -Filter 'Name -like "GG-Finance-Approvers*"' `
+    -IncludeDeletedObjects `
+    -Properties isDeleted,lastKnownParent,whenChanged,objectSID |
+    Select-Object Name,isDeleted,lastKnownParent,whenChanged,objectSID
+
+# Review recorded replication failures in the domain.
+Get-ADReplicationFailure -Scope Domain
+
+# Produce a replication summary without changing replication state.
+repadmin /replsummary
+
+# List backup versions at the supplied lab backup target.
+# Do not start recovery from this lesson's evidence-gathering session.
+wbadmin get versions -backupTarget:E:
+
+# Optional: list the items in a selected backup after copying its real version identifier.
+# Replace the example value; do not use it as though it were a real backup version.
+wbadmin get items -version:<MM/DD/YYYY-HH:MM> -backupTarget:E:
+
+Verified course plan date: 2026-11-04

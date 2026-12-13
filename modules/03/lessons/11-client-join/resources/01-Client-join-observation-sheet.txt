@@ -1,0 +1,29 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 11: Client join
+Resource: Client join observation sheet
+Purpose: Record the join and its three separate verification results without storing credentials.
+
+Client name from Windows About: __________
+Windows edition: __________
+Intended training domain: __________
+Date and time of join attempt: __________
+Join confirmation or exact error: __________
+Restart completed: Yes / No
+Membership after restart — Name: __________  Domain: __________  PartOfDomain: __________
+Secure-channel test — time: __________  actual result or error: __________
+Domain-user sign-in — time: __________  success or exact message: __________
+Signed-in identity shown by whoami: __________
+Identity shown by whoami /upn: __________
+Do the membership, trust test, and signed-in identity support the intended outcome? __________
+Unresolved difference and next check: __________
+
+Run on the client in an elevated Windows PowerShell window for membership and trust:
+Get-CimInstance Win32_ComputerSystem | Select-Object Name, Domain, PartOfDomain
+Test-ComputerSecureChannel
+
+Run in the signed-in domain user’s Windows PowerShell session for identity:
+whoami
+whoami /upn
+
+Record actual output. Do not record passwords or assume that a desktop sign-in alone proves live contact with the domain.
+
+Verified course plan date: 2026-11-04

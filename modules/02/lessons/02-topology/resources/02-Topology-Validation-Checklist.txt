@@ -1,0 +1,43 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 2: Topology
+Resource: Topology Validation Checklist
+Purpose: Supports a final review of the topology before any server or client configuration begins.
+
+TOPOLOGY VALIDATION CHECKLIST
+
+ISOLATION
+[ ] The lab has one clearly drawn isolation boundary.
+[ ] The selected virtual-network type matches the required host access.
+[ ] No physical adapter, external switch, bridge, or router is connected to the lab network.
+[ ] No external route is planned.
+[ ] The default gateway is recorded as None for the isolated example.
+
+ADDRESSING
+[ ] The subnet comes from private IPv4 address space.
+[ ] The subnet does not overlap a known host, home, work, or virtual private network subnet.
+[ ] The network address is not assigned to a system.
+[ ] The broadcast address is not assigned to a system.
+[ ] Every planned interface has a unique IP address.
+[ ] Every planned interface uses the correct prefix and subnet mask.
+[ ] Address ranges are reserved by system type.
+
+NAMES
+[ ] Every computer has a unique hostname.
+[ ] Hostnames use one consistent pattern.
+[ ] Hostnames use only letters, numbers, and hyphens.
+[ ] Hostnames contain no spaces or underscores.
+[ ] Hostnames are 15 characters or fewer for this lab convention.
+[ ] The hostname type code agrees with the planned system type.
+
+SYSTEMS
+[ ] Every planned domain controller appears in the diagram and inventory.
+[ ] Every planned client appears in the diagram and inventory.
+[ ] Every system is connected to the intended virtual network.
+[ ] The host-management connection is shown if host access is required.
+
+RECORDS
+[ ] Diagram labels and inventory values match exactly.
+[ ] The editable diagram has been saved.
+[ ] A reference image has been exported.
+[ ] Any change to a name, address, range, or boundary will be applied to both the diagram and inventory.
+
+Verified course plan date: 2026-11-04

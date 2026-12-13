@@ -1,0 +1,116 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 8: Forest and domain
+Resource: Forest-and-Domain-Decision-Worksheet.txt
+Purpose: Record and justify the forest boundary, domain boundary, and training-domain name before deploying Active Directory.
+
+Forest and Domain Decision Record
+Decision date: 2026-11-04
+Environment: Isolated business training lab
+Purpose: Define directory boundaries and the training-domain name before deployment
+
+DIRECTORY MEMBERSHIP SCOPE
+
+Included:
+- Domain controller virtual machine
+- Training client virtual machine
+- Later member-server virtual machines created for this lab
+
+Excluded:
+- Virtualization host
+- Routers and other physical network infrastructure
+- Personal computers
+- Production servers
+- Cloud directories
+
+External directory integration: None
+
+FOREST DECISION
+
+Forest count: 1
+Forest boundary: Isolated business-lab virtual machines
+Forest owner: Lab administrator
+
+Justification:
+- One directory owner
+- One shared trust requirement
+- No separate service-isolation requirement
+- No separate data-isolation requirement
+- Another forest would add complexity without meeting a lab requirement
+
+DOMAIN DECISION
+
+Domain count: 1
+Domain role: Forest root domain
+
+Justification:
+- One network location
+- One administrative team
+- No regional replication constraint
+- No requirement for separate domain-level service administration
+- Departments do not require separate domains
+
+Planned structure: 1 forest containing 1 domain
+
+DOMAIN-NAME CHECKLIST
+
+- Use two or more DNS labels
+- Use a registered organization-controlled suffix for a real deployment
+- Choose a stable prefix
+- Use letters, numbers, or hyphens
+- Do not use spaces or underscores
+- Do not end a label with a hyphen
+- Prefer a prefix of 15 characters or fewer
+
+CANDIDATE REVIEW
+
+Candidate: BUSINESS
+Decision: Reject
+Reason: Single-label DNS name
+
+Candidate: business.local
+Decision: Reject
+Reason: Uses the special-use .local suffix
+
+Candidate: sales.example.com
+Decision: Reject
+Reason: Tied to a department that may change
+
+Candidate: corp.example.com
+Decision: Select
+Reason: Stable prefix, multiple DNS labels, training example namespace
+
+NAMING DECISION
+
+Forest name: corp.example.com
+Forest root domain: corp.example.com
+Planned NetBIOS name: CORP
+
+Training namespace note: example.com is used only as a documentation namespace for this isolated demonstration.
+Real deployment pattern: corp.<registered-organization-domain>
+
+ASSUMPTIONS
+
+- example.com is used only as a documentation namespace
+- The environment remains an isolated training lab
+- No production-forest connection
+- No forest trust
+- No cloud-directory synchronization
+- All forest-level administrators are trusted across the lab boundary
+- Lab departments do not require separate service or data isolation
+
+REVIEW THE DESIGN IF
+
+- The lab must connect to production
+- A trust with another forest is required
+- A group requires exclusive service or data isolation
+- The documentation namespace must be replaced by an organization-owned namespace
+
+FINAL DECISION
+
+Directory boundary: Isolated lab virtual machines
+Forest count: 1
+Domain count: 1
+Forest root domain: corp.example.com
+Planned NetBIOS name: CORP
+Status: Approved for the isolated training build
+
+Verified course plan date: 2026-11-04

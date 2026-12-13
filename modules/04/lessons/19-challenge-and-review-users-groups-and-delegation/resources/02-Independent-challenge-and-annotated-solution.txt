@@ -1,0 +1,18 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 19: Challenge and review: Users, groups and delegation
+Resource: Independent challenge and annotated solution
+Purpose: Provide a separate onboarding-and-maintenance challenge, progressive hints, and an expected-outcome key that cannot be mistaken for observed evidence.
+
+CHALLENGE
+On a fresh Stage 3 lab copy, an authorized administrator onboards ordinary account joiner.probe into Staff using the supplied onboarding details. LAB\hd.operator must be able to reset joiner.probe's password and require a change at next logon, but must not reset ordinary test account admin.probe in sibling unit Admins or create create.probe in Staff. Inspect a seeded reset delegation on Business. Predict and test all three actions as the delegate. Correct the scope, then repeat all three tests. Keep before-and-after observations and the correction rationale. Use disposable accounts and do not record passwords.
+
+HINT 1: Trace the Staff and Admins paths to their shared parent.
+HINT 2: Inspect GG_Helpdesk_Reset's explicit permission entries on that parent, including the types of descendant objects they apply to.
+HINT 3: Remove the misplaced Business-level grant, delegate the reset task on Staff, then retest as LAB\hd.operator. If account creation succeeds, investigate an additional grant rather than treating the reset-task correction as sufficient.
+
+ANNOTATED SOLUTION — EXPECTATIONS, NOT OBSERVATIONS
+Onboarding: the authorized administrator places joiner.probe in Staff. This must not give the help-desk account creation rights.
+Before correction: a reset of joiner.probe in Staff is expected to complete. A reset of ordinary admin.probe in Admins can also complete when the task was delegated on Business: that is the scope defect. Creating create.probe in Staff is expected to be refused; a successful creation indicates another excessive grant.
+Correction: remove GG_Helpdesk_Reset's misplaced explicit Business entries, provided the group has no other intended Business grant; delegate only 'Reset user passwords and force password change at next logon' on Staff. Verify the entries' actual locations.
+After correction: expect Staff reset completed, Admins reset refused, and Staff user creation refused. Enter outcomes only after performing each test. Check that create.probe does not exist after a refused attempt. If any result differs, inspect actual group memberships, target placement, and other applicable permissions before drawing a conclusion.
+
+Verified course plan date: 2026-11-04

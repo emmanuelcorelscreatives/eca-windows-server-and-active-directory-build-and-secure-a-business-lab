@@ -1,0 +1,31 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 13: Challenge and review: Active Directory and DNS
+Resource: Windows client diagnostic commands and annotated solution
+Purpose: Copyable checks for the example fixture, with an explanation of each decision.
+
+Example fixture only: domain corp.example.test; controller DC1.corp.example.test at 10.30.0.10; client WS1 at 10.30.0.20; active adapter Ethernet; seeded wrong client DNS server 10.30.0.99. Substitute your own recorded values.
+
+Before correction, on WS1:
+ipconfig /all
+Get-DnsClientServerAddress -InterfaceAlias 'Ethernet' -AddressFamily IPv4
+nltest /dsgetdc:corp.example.test /force
+Resolve-DnsName -Name _ldap._tcp.dc._msdcs.corp.example.test -Type SRV -DnsOnly
+Resolve-DnsName -Name _ldap._tcp.dc._msdcs.corp.example.test -Type SRV -Server 10.30.0.10 -DnsOnly
+
+Annotated decision: If the active adapter shows 10.30.0.99, the default-path query fails, and the otherwise identical direct query to 10.30.0.10 returns the controller’s service record, the comparison supports correcting the client’s DNS server setting. If the direct query fails too, do not claim this diagnosis; compare the network and controller DNS service with your previous build’s checks.
+
+In elevated PowerShell on WS1:
+Set-DnsClientServerAddress -InterfaceAlias 'Ethernet' -ServerAddresses 10.30.0.10
+Get-DnsClientServerAddress -InterfaceAlias 'Ethernet' -AddressFamily IPv4
+ipconfig /flushdns
+Resolve-DnsName -Name _ldap._tcp.dc._msdcs.corp.example.test -Type SRV -DnsOnly
+nltest /dsgetdc:corp.example.test /force
+
+Annotated verification: The read-back should show the planned DNS server. The repeated query must work without a directed -Server argument, and forced discovery should identify the planned controller. Record actual output; a successful directed query alone does not prove the client’s default path is fixed.
+
+Sign out. Use the supplied, previously unused domain account for a first sign-in on this client. In that account’s PowerShell session run:
+whoami
+klist tgt
+
+Annotated authentication check: Record whether first sign-in succeeded and whether the signed-in identity and ticket information fit the planned domain. A desktop reached through an account previously used on the client is insufficient on its own because Windows can use cached domain sign-in information. Never record the test account’s password or invent a ticket result.
+
+Verified course plan date: 2026-11-04

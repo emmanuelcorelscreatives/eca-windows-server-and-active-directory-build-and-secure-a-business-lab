@@ -1,0 +1,14 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 7: Challenge and review: Business lab and server baseline
+Resource: Stage 1 challenge card
+Purpose: Supply the independent fault-finding exercise and its acceptance conditions.
+
+EXAMPLE PLAN — substitute your recorded inventory where it differs.
+VMs: LAB-SRV1, 192.168.50.10/24; LAB-CL1, 192.168.50.20/24.
+Boundary: Both machines have one enabled adapter on VirtualBox Internal Network BusinessLab; no other enabled adapters. The planned internal interfaces have no default gateway.
+Connectivity: Check each VM against the other VM's planned address; retain both actual results. An unanswered echo request is inconclusive until its cause is investigated.
+Time: Record host, server, and client readings close together; account for time zones. Exercise tolerance: two minutes relative to a checked host clock.
+Challenge: Starting from your own isolated-network build and inventory, have a partner seed exactly one fault—or plant one yourself and set aside the original value. Choose an extra adapter, mismatched internal-network name, wrong guest address or prefix, or clock/time-zone mismatch. Capture evidence before making one justified correction. Recheck boundary, connectivity, and time. Preserve the original plan, faulty input setting, correction reason, corrected inventory, and actual verification results.
+Boundary reference: VirtualBox internal networking joins VMs using the same internal-network name and does not connect that network to the host or outside network. A separate NAT adapter provides an additional route and therefore fails this card's boundary condition. ([docs.oracle.com](https://docs.oracle.com/en/virtualization/virtualbox/7.2/user/networkingdetails.html?utm_source=openai))
+Hyper-V alternative: Use the planned Private virtual switch and inspect every VM adapter attachment; a Private switch connects VMs on the host without connecting them to the host operating system or an external network. ([learn.microsoft.com](https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/plan/plan-hyper-v-networking-in-windows-server?utm_source=openai))
+
+Verified course plan date: 2026-11-04

@@ -1,0 +1,33 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 48: Guided build: Capstone business administration
+Resource: Recovery evidence and handover insert
+Purpose: Tie an earlier controlled recovery to its backup source, procedure, and observed behavior.
+
+RECOVERY RECORD
+Failure being tested: [object or service and exact symptom]
+Isolated recovery environment and machine: [record]
+Recovery input: [AD Recycle Bin / AD-aware backup; choose the method actually used]
+Backup product and protected storage location: [record without secrets; not applicable to Recycle Bin input]
+Backup version selected: [copy actual identifier and time for backup restore; not applicable to Recycle Bin]
+Backup/version-list evidence: [path for backup restore; for Recycle Bin, link prior enablement and exact deleted-object GUID evidence instead; retain backup coverage as a separate requirement]
+Recovery method and authority choice: [record the method actually used and why]
+Procedure followed and restore log: [paths]
+Restored object or service identified after restore: [observation, time, path]
+Directory health check after restore: [observation, time, path, or not tested]
+Client authentication check after restore: [observation, time, path, or not tested]
+File access check after restore: [observation, time, path, or not tested]
+Checks still unproven: [state explicitly]
+Where the authorized administrator finds the detailed recovery procedure: [protected guide path]
+
+HANDOVER FINAL REVIEW
+[ ] START-HERE points to every named folder and the operating guide.
+[ ] Inventory values match current machine and domain observations.
+[ ] Each acceptance status has an observed result and evidence path.
+[ ] The controlled fault, correction, and retests are distinguishable.
+[ ] Policy configuration and client-effective-policy evidence are separate.
+[ ] Share permission, folder permission, and account-level access tests are linked.
+[ ] The backup listing is distinguished from the restore log and post-restore checks.
+[ ] Decisions explain changes and name affected retests.
+[ ] Secrets are absent from the delivery folder.
+[ ] Remaining limits describe what the tests did not establish.
+
+Verified course plan date: 2026-11-04

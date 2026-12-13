@@ -1,0 +1,14 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 30: Guided build: File services and access
+Resource: Stage5-access-matrix.txt
+Purpose: Worked access matrix to check against the lab’s recorded names and account memberships before the build.
+
+Example lab: FS1; domain training.example; domain account prefix TRAINING. Confirm these names against your own plan before use.
+
+Share | Folder | Access group | Share right | Folder right | fin.test | ops.test
+Finance | C:\LabShares\Finance | TRAINING\GG_Finance | Change | Modify | Read and create | Denied
+Operations | C:\LabShares\Operations | TRAINING\GG_Operations | Change | Modify | Denied | Read and create
+Shared | C:\LabShares\Shared | TRAINING\GG_Staff | Read | Read and execute | Read; creation denied | Read; creation denied
+
+Controlled accounts: TRAINING\fin.test belongs to GG_Finance and GG_Staff. TRAINING\ops.test belongs to GG_Operations and GG_Staff. Neither test account is an administrator or a member of the other department group. SYSTEM and the server’s Administrators group have Full on each folder; Administrators have Full on each share. Test those staff rows from the domain client, not from an elevated server session.
+
+Verified course plan date: 2026-11-04

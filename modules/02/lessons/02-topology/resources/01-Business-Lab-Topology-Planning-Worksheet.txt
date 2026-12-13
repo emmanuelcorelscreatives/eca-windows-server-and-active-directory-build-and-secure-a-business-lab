@@ -1,0 +1,76 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 2: Topology
+Resource: Business Lab Topology Planning Worksheet
+Purpose: Provides a reusable planning record for the isolation boundary, hostnames, system types, address ranges, and individual IP assignments.
+
+BUSINESS LAB TOPOLOGY PLANNING WORKSHEET
+
+1. LAB BOUNDARY
+Lab name: ______________________________
+Hypervisor: _____________________________
+Virtual network name: ___________________
+Virtual network type: ___________________
+Can the host communicate with the lab? Yes / No
+Direct physical-network connection planned? Yes / No
+External route planned? Yes / No
+
+2. NETWORK ADDRESS PLAN
+Network address and prefix: __________________________
+Subnet mask: ________________________________________
+Network address reserved: ____________________________
+Broadcast address reserved: __________________________
+Default gateway: _____________________________________
+
+Infrastructure range: ________________________________
+Domain-controller range: _____________________________
+Other-server range: __________________________________
+Client range: ________________________________________
+Temporary-test range: ________________________________
+
+3. SYSTEM INVENTORY
+Hostname | System type | Planned purpose | IP address | Prefix | Virtual network | Notes
+________ | ___________ | _______________ | __________ | ______ | _______________ | _____
+________ | ___________ | _______________ | __________ | ______ | _______________ | _____
+________ | ___________ | _______________ | __________ | ______ | _______________ | _____
+________ | ___________ | _______________ | __________ | ______ | _______________ | _____
+________ | ___________ | _______________ | __________ | ______ | _______________ | _____
+
+4. FILLED COURSE EXAMPLE
+Lab name: Business Lab
+Hypervisor: Hyper-V
+Virtual network name: LAB-INT
+Virtual network type: Internal
+Host communication: Yes
+Direct physical-network connection: No
+External route: No
+
+Network: 10.50.0.0/24
+Subnet mask: 255.255.255.0
+Network address: 10.50.0.0
+Broadcast address: 10.50.0.255
+Default gateway: None
+
+Infrastructure: 10.50.0.2 - 10.50.0.9
+Domain controllers: 10.50.0.10 - 10.50.0.19
+Other servers: 10.50.0.20 - 10.50.0.99
+Clients: 10.50.0.100 - 10.50.0.199
+Temporary tests: 10.50.0.200 - 10.50.0.254
+
+Host access | Host management connection | Management path | 10.50.0.1 | /24 | LAB-INT | No default gateway
+LAB-DC01 | Server | Planned domain controller | 10.50.0.10 | /24 | LAB-INT | Static assignment planned
+LAB-DC02 | Server | Planned domain controller | 10.50.0.11 | /24 | LAB-INT | Static assignment planned
+LAB-CL01 | Windows client | Training client | 10.50.0.100 | /24 | LAB-INT | Client-range assignment
+
+5. PLAN APPROVAL
+All hostnames are unique: Yes / No
+All addresses are unique: Yes / No
+All addresses belong to the planned subnet: Yes / No
+Network and broadcast addresses are unassigned: Yes / No
+The subnet does not overlap a known host, router, work, or virtual private network subnet: Yes / No
+The diagram shows no unintended external path: Yes / No
+The diagram and inventory contain the same systems and values: Yes / No
+
+Editable diagram filename: ___________________________
+Exported reference filename: _________________________
+Review date: _________________________________________
+
+Verified course plan date: 2026-11-04

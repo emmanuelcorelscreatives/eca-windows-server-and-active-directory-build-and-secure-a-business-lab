@@ -1,0 +1,18 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 37: Challenge and review: Patching, security and monitoring
+Resource: Client evidence commands
+Purpose: Provide the exact client-side checks used in the investigation without supplying invented output.
+
+Run on the domain client, substituting your recorded domain and controller names where needed:
+
+ipconfig /all
+Resolve-DnsName -Name _ldap._tcp.dc._msdcs.corp.example.test -Type SRV
+nltest /dsgetdc:corp.example.test /force
+w32tm /query /source
+w32tm /stripchart /computer:DC01.corp.example.test /samples:3 /dataonly
+
+Run from an elevated Command Prompt on the client:
+gpresult /scope computer /r
+
+Record the actual command output or error, the time of each check, and the client on which it ran. Do not treat a failed time measurement as a measured zero offset.
+
+Verified course plan date: 2026-11-04

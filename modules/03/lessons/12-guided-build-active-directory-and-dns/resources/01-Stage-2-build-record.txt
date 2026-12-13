@@ -1,0 +1,36 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 12: Guided build: Active Directory and DNS
+Resource: Stage 2 build record
+Purpose: Record the build decisions and observed evidence without storing passwords.
+
+Stage 2 — Active Directory and DNS build record
+
+Saved lesson 12 example; NOT the lesson 6 inventory. Before any use, reconcile names/addresses/domain on paper using practice/INVENTORY-RECONCILIATION.md. Never reconfigure a working lab to match an illustration:
+Server: DC1 | IPv4: 10.50.0.10 | Role: first domain controller and DNS server
+Client: CLIENT1 | IPv4: 10.50.0.20 | Edition: Windows 11 Pro
+Domain DNS name: corp.example.com | Short domain name: CORP
+Network: isolated lab subnet
+
+Actual server name and address: ______________________________
+Actual client name and address: ______________________________
+Actual domain DNS name and short name: ______________________________
+Server lab-adapter name and configured DNS server: ______________________________
+Client lab-adapter name and configured DNS server: ______________________________
+Substitutions from the example and reason: ______________________________
+
+Observed server domain and required service states: ______________________________
+Pre-join service-record target: ______________________________
+Pre-join discovered controller and address: ______________________________
+Post-join reported domain and membership value: ______________________________
+Post-join discovered controller and address: ______________________________
+Post-join secure-channel result: ______________________________
+Server-side computer-object observation, if collected: ______________________________
+
+Server evidence file on DC1: C:\LabEvidence\Stage2-server.txt
+Pre-join evidence file on CLIENT1: C:\LabEvidence\Stage2-prejoin.txt
+Post-join evidence file on CLIENT1: C:\LabEvidence\Stage2-postjoin.txt
+Date and time of checks: ______________________________
+Evidence storage location and access restriction: ______________________________
+
+Keep passwords, recovery secrets, and credential-prompt contents out of this worksheet.
+
+Verified course plan date: 2026-11-04

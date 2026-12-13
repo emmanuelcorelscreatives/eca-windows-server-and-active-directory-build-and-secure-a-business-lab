@@ -1,0 +1,71 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 33: Privileged access
+Resource: privileged-access-task-checklist.txt
+Purpose: Provides a repeatable checklist for separating the routine identity from the privileged identity during the controlled lab task.
+
+PRIVILEGED ACCESS TASK CHECKLIST
+
+Lab system
+[ ] Client: CL1
+[ ] Routine identity: LAB\emmanuel.corels
+[ ] Privileged identity: LAB\adm-emmanuel.corels
+[ ] Protected test path: C:\Program Files\PrivilegedTaskDemo
+
+Routine phase
+[ ] Sign in to CL1 as LAB\emmanuel.corels.
+[ ] Open Windows PowerShell normally.
+[ ] Run: whoami
+[ ] Confirm the result identifies lab\emmanuel.corels.
+[ ] Create C:\Users\emmanuel.corels\Documents\privileged-access-notes.txt.
+[ ] Save a routine note in the file.
+
+Boundary test
+[ ] In the non-elevated PowerShell window, run:
+New-Item -ItemType Directory -Path "C:\Program Files\PrivilegedTaskDemo"
+[ ] Confirm that the routine identity receives an access-denied result.
+[ ] Check that the path is intentional before using administrative credentials.
+
+Privileged phase
+[ ] Search for Windows PowerShell.
+[ ] Select Run as administrator.
+[ ] Confirm that the credential prompt was caused by the action you initiated.
+[ ] Enter LAB\adm-emmanuel.corels and the assigned lab password.
+[ ] Do not write, paste, or capture the password in the evidence file.
+[ ] Confirm that the window title is Administrator: Windows PowerShell.
+[ ] Run: whoami
+[ ] Confirm the result identifies lab\adm-emmanuel.corels.
+[ ] Run: whoami /groups
+[ ] Confirm that BUILTIN\Administrators is enabled.
+
+Administrative task
+[ ] Run:
+New-Item -ItemType Directory -Path "C:\Program Files\PrivilegedTaskDemo"
+[ ] Run:
+Set-Content -Path "C:\Program Files\PrivilegedTaskDemo\admin-check.txt" -Value "Created during the privileged-access lab."
+[ ] Run:
+Get-Content -Path "C:\Program Files\PrivilegedTaskDemo\admin-check.txt"
+[ ] Confirm the output is: Created during the privileged-access lab.
+
+Cleanup
+[ ] Run:
+Remove-Item -Path "C:\Program Files\PrivilegedTaskDemo" -Recurse -Force
+[ ] Run:
+Test-Path -Path "C:\Program Files\PrivilegedTaskDemo"
+[ ] Confirm the result is False.
+[ ] Close Administrator: Windows PowerShell.
+
+Return to routine work
+[ ] Return to the original non-elevated PowerShell window.
+[ ] Run: whoami
+[ ] Confirm the result identifies lab\emmanuel.corels.
+[ ] Record the identities, commands, targets, and results in privileged-access-notes.txt.
+[ ] Confirm that no password is present in the notes or captured evidence.
+
+Completion criteria
+[ ] Routine work succeeded under LAB\emmanuel.corels.
+[ ] The protected-path change was denied under LAB\emmanuel.corels.
+[ ] The defined administrative task succeeded under LAB\adm-emmanuel.corels.
+[ ] The temporary test folder was removed.
+[ ] The elevated process was closed.
+[ ] Routine work resumed under LAB\emmanuel.corels.
+
+Verified course plan date: 2026-11-04

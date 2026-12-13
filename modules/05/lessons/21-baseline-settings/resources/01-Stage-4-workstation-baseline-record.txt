@@ -1,0 +1,33 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 21: Baseline settings
+Resource: Stage 4 workstation baseline record
+Purpose: Record the exact configured choices, intended effects, and target without confusing GPO configuration with effective client policy.
+
+WORKSTATION BASELINE RECORD
+Computer account: ____________________
+Windows edition and version as displayed on the workstation: ____________________
+Existing target organizational unit: ____________________
+Other computers in that unit appropriate for this baseline? Yes / No
+GPO name: ____________________
+GPO linked to: ____________________
+Link enabled? Yes / No
+Computer Configuration enabled? Yes / No
+
+For each entry, record the configured value and intended effect:
+1. Computer Configuration > Policies > Windows Settings > Security Settings > Windows Defender Firewall with Advanced Security > Windows Defender Firewall Properties > Domain Profile > Firewall state
+Configured value: ____________________
+Intended effect on the Domain profile: ____________________
+
+2. Computer Configuration > Policies > Windows Settings > Security Settings > Local Policies > Security Options > Interactive logon: Don't display last signed-in
+Configured value: ____________________
+Intended sign-in-screen effect: ____________________
+Sign-in method checked for compatibility: ____________________
+
+3. Computer Configuration > Policies > Administrative Templates > System > Logon > Show first sign-in animation
+Configured value: ____________________
+Intended first-sign-in effect: ____________________
+
+Configuration review: All three entries visible in the GPO Settings tab? Yes / No
+Scope review: Link points to the intended workstation unit? Yes / No
+Evidence recorded here describes configured settings and intended scope; leave effective-setting claims for the policy report.
+
+Verified course plan date: 2026-11-04

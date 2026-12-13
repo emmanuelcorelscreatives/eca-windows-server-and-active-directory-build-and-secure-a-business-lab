@@ -1,0 +1,52 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 40: Isolated recovery
+Resource: Isolated recovery test record
+Purpose: Keep a reproducible, credential-free record of the backup selected, actions performed, observed responses, and stop conditions.
+
+ISOLATED RECOVERY TEST RECORD
+Store outside the server being restored. Do not record passwords.
+
+Test date and time zone: ____________________
+Operator: ____________________
+Hyper-V host operating-system version: ____________________
+VM name and guest operating-system version: ____________________
+Domain: ____________________
+Other domain controllers running? ____________________
+Observed virtual switch and isolation check: ____________________
+Original Windows installation confirmed? ____________________
+Recovery-mode credential available through secure process? Yes / No
+Backup destination and observed drive letter: ____________________
+
+BACKUP SELECTION
+Command: wbadmin get versions -backupTarget:E: -machine:DC01
+Observed timestamp and response: ____________________
+Selected version identifier, copied exactly: ____________________
+Observed available recovery types: ____________________
+Reason for selecting this version: ____________________
+Command: wbadmin get items -version:<your-version> -backupTarget:E: -machine:DC01
+Observed contents and timestamp: ____________________
+Decision and reason, proceed or stop: ____________________
+SYSVOL decision: record actual controller count, reviewed recovery-plan reference, whether authoritative SYSVOL is required, reason and approver. STOP if unknown; sole-controller status alone is not authorization: ____________________
+
+EXECUTION LOG — add a row for every action, including failed actions
+Timestamp with offset | Exact command or interface action | Prompt and response | Observed result or error | Evidence filename
+____________________ | ____________________ | ____________________ | ____________________ | ____________________
+____________________ | ____________________ | ____________________ | ____________________ | ____________________
+____________________ | ____________________ | ____________________ | ____________________ | ____________________
+____________________ | ____________________ | ____________________ | ____________________ | ____________________
+____________________ | ____________________ | ____________________ | ____________________ | ____________________
+
+RECOVERY OPERATION
+Restore command actually executed, with observed version identifier: ____________________
+Recovery started at: ____________________
+Recovery completion message or error, copied from console: ____________________
+Recovery finished or stopped at: ____________________
+Response to bcdedit /deletevalue safeboot: ____________________
+Normal-boot outcome and timestamp: ____________________
+Output of wbadmin start systemstaterecovery -showsummary: ____________________
+Virtual switch after recovery: ____________________
+Last completed step and any stop condition: ____________________
+Outcome supported by evidence: Completed recovery operation and normal boot / Stopped at recorded step
+Outstanding functional checks: directory health, client authentication, file access.
+Protected location of this record and its evidence: ____________________
+
+Verified course plan date: 2026-11-04

@@ -1,0 +1,26 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 35: Baseline review
+Resource: Read-only review commands
+Purpose: Keep the demonstrated checks together for repetition on the intended member file server.
+
+Run in an elevated Windows PowerShell session on the intended member server. Record only actual output. Replace example share names where your approved baseline differs.
+
+Start-Transcript -Path (Join-Path $env:USERPROFILE "baseline-review-$(Get-Date -Format yyyyMMdd-HHmmss).txt") -NoClobber
+Get-CimInstance -ClassName Win32_ComputerSystem | Select-Object Name, Domain, PartOfDomain
+Get-Date -Format "yyyy-MM-dd HH:mm:ss zzz"
+Get-NetConnectionProfile | Select-Object InterfaceAlias, NetworkCategory
+Get-DnsClientServerAddress -AddressFamily IPv4 | Select-Object InterfaceAlias, ServerAddresses
+Get-NetFirewallProfile -PolicyStore ActiveStore | Select-Object Name, Enabled
+Get-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\Terminal Server' -Name fDenyTSConnections | Select-Object fDenyTSConnections
+Get-ItemProperty -Path 'HKLM:\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services' -Name fDenyTSConnections -ErrorAction SilentlyContinue | Select-Object fDenyTSConnections
+Get-NetFirewallRule -DisplayGroup "Remote Desktop" -PolicyStore ActiveStore | Select-Object DisplayName, Enabled, Direction, Action, Profile
+Get-LocalGroupMember -Group "Administrators"
+Get-SmbShare | Select-Object Name, Path, Description, Special
+# Run the following only if the Departments share exists in the actual inventory:
+Get-SmbShareAccess -Name "Departments" | Select-Object Name, AccountName, AccessControlType, AccessRight
+Stop-Transcript
+
+Use the active lab adapter for the DNS comparison. Compare the firewall profile in effect, not only the profile you expected. For Terminal Services, fDenyTSConnections=1 indicates a deny setting and 0 indicates allow; record policy and local values separately. Missing policy is not proof of disabled RDP; a firewall rule alone does not establish reachability. If a command has no result or fails, preserve that outcome and mark the check unresolved.
+
+Store the transcript and completed worksheet with access limited to the appropriate lab administrators. Do not enter passwords into the transcribed session.
+
+Verified course plan date: 2026-11-04

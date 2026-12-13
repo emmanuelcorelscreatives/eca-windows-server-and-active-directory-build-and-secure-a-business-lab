@@ -1,0 +1,28 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 36: Guided build: Patching, security and monitoring
+Resource: Stage 6 observation commands
+Purpose: Keep the read-only baseline and incident queries together for use on the named lab machines.
+
+On DC01, in an authorized Windows PowerShell session:
+Get-HotFix | Sort-Object InstalledOn -Descending | Select-Object -First 5 HotFixID,InstalledOn
+whoami
+Get-Service NTDS,DNS,W32Time | Select-Object Name,Status,StartType
+Get-ADDefaultDomainPasswordPolicy | Select-Object LockoutThreshold
+Get-Date -Format o
+$start = (Get-Date).AddMinutes(-20)
+Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4771; StartTime=$start} | Select-Object TimeCreated,Id,Message | Format-List
+Get-ADUser -Identity case.user -Properties LockedOut,PasswordExpired,AccountExpirationDate | Select-Object SamAccountName,Enabled,LockedOut,PasswordExpired,AccountExpirationDate
+
+On CL01, in the affected user's existing session before sign-out:
+ipconfig /all
+Resolve-DnsName -Name _ldap._tcp.dc._msdcs.lab.example.test -Type SRV
+w32tm /query /source
+w32tm /stripchart /computer:DC01.lab.example.test /samples:3 /dataonly
+gpresult /r /scope user
+
+After a successful corrected sign-in on CL01:
+whoami
+gpresult /r /scope user
+
+In CL01 Event Viewer, inspect Windows Logs > Security for event 4625 around the failed attempt and event 4624 around a successful retest. Match account, time and logon type; record only fields actually present. Replace the example domain, controller and account names with those in your recorded lab baseline.
+
+Verified course plan date: 2026-11-04

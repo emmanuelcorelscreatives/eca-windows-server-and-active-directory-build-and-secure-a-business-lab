@@ -1,0 +1,63 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 32: Update process
+Resource: Windows Server Update Evidence Commands
+Purpose: Provide the exact PowerShell and SConfig commands used to capture pre-update and post-update evidence.
+
+Run PowerShell as an administrator.
+
+CREATE THE EVIDENCE DIRECTORY
+New-Item -ItemType Directory -Path "C:\LabEvidence\Updates" -Force
+
+START PRE-UPDATE TRANSCRIPT
+Start-Transcript -Path ("C:\LabEvidence\Updates\PreUpdate-{0:yyyyMMdd-HHmm}.txt" -f (Get-Date))
+
+CAPTURE TIME AND TIME ZONE
+Get-Date
+Get-TimeZone
+
+CAPTURE PRODUCT AND FULL BUILD
+$cv = Get-ItemProperty "HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion"; [pscustomobject]@{ProductName=$cv.ProductName; DisplayVersion=$cv.DisplayVersion; Build="$($cv.CurrentBuild).$($cv.UBR)"}
+
+CAPTURE COMPUTER NAME AND LAST BOOT TIME
+Get-CimInstance Win32_OperatingSystem | Select-Object CSName,LastBootUpTime
+
+CAPTURE RECENTLY RECORDED UPDATES
+Get-HotFix | Sort-Object InstalledOn -Descending | Select-Object -First 10 HotFixID,Description,InstalledOn
+
+CAPTURE SYSTEM-DRIVE SPACE
+Get-Volume -DriveLetter C | Select-Object DriveLetter,SizeRemaining,Size
+
+CAPTURE CURRENT EDITION
+DISM /Online /Get-CurrentEdition
+
+STOP PRE-UPDATE TRANSCRIPT
+Stop-Transcript
+
+OPEN SCONFIG
+SConfig
+
+SCONFIG UPDATE SELECTIONS
+6 = Install updates
+2 = Recommended quality updates only
+A = Install all listed updates
+N = Install none
+S = Select a specific listed update
+13 = Restart server from the main menu when a restart is required
+
+START POST-UPDATE TRANSCRIPT
+Start-Transcript -Path ("C:\LabEvidence\Updates\PostUpdate-{0:yyyyMMdd-HHmm}.txt" -f (Get-Date))
+
+REPEAT THE VERIFICATION COMMANDS
+Get-Date
+Get-TimeZone
+$cv = Get-ItemProperty "HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion"; [pscustomobject]@{ProductName=$cv.ProductName; DisplayVersion=$cv.DisplayVersion; Build="$($cv.CurrentBuild).$($cv.UBR)"}
+Get-CimInstance Win32_OperatingSystem | Select-Object CSName,LastBootUpTime
+Get-HotFix | Sort-Object InstalledOn -Descending | Select-Object -First 10 HotFixID,Description,InstalledOn
+Stop-Transcript
+
+POST-UPDATE RESCAN
+Run SConfig again.
+Select 6 for Install updates.
+Select 2 for Recommended quality updates only.
+Record the exact result, configured source, and scan time.
+
+Verified course plan date: 2026-11-04

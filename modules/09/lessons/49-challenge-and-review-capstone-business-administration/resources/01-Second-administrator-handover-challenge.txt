@@ -1,0 +1,44 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 49: Challenge and review: Capstone business administration
+Resource: Second-administrator handover challenge
+Purpose: Provide separate operator cards and an observer record for a controlled, repeatable handover test.
+
+Complete this with your actual lab names and approved values. Keep the observer section separate from the operator cards.
+
+OPERATOR CARD A — ROUTINE CHANGE
+Change identifier: ______
+Approved by / time: ______
+Domain and organizational unit: ______
+Exact disposable training-account identity: ______
+Requested action: Disable this account only.
+Success check: Reopen the intended account’s Properties > Account and record whether Account is disabled is selected.
+Do not delete the account, change memberships, or modify another account. Stop if the identity, scope, or authorization is unclear.
+Evidence to return: Account identity and organizational unit; observed state; operator; time; any error.
+
+OPERATOR CARD B — DIAGNOSTIC CASE
+Case identifier: ______
+Isolated client name: ______
+Incident window: ______
+Observed symptom: This client cannot find the specified domain service: ______
+Use the operating guide. Record the active adapter and its DNS servers with ipconfig /all. In nslookup, enter set type=SRV and query _ldap._tcp.dc._msdcs.<your-actual-domain>. Record the answering server and result. Compare with the approved client record before proposing a change. Change only what you are authorized to change. Repeat the checks and the affected domain action; record what each result establishes.
+
+OBSERVER-ONLY PREPARATION AND RECORD
+Second administrator’s identity and authorized role: ______
+Operator is a different person / role-based rehearsal: ______
+Guide revision given to operator: ______
+Card A target’s observed starting state and time: ______
+Card A approved expected state: ______
+Card B fault prepared on isolated client by / time: ______
+Original client configuration and protected restoration record location: ______
+Approved client configuration source: ______
+Expected diagnostic distinction: ______
+Operator’s actions and decisions, in order: ______
+Questions asked or instruction gaps: ______
+Before-evidence files and times: ______
+After-evidence files and times: ______
+Observed outcome of original symptom: ______
+Guide correction and revision: ______
+Uncoached retest, result, and evidence: ______
+Unresolved issue, authorized owner, and follow-up: ______
+Do not place passwords or recovery secrets in this record.
+
+Verified course plan date: 2026-11-04

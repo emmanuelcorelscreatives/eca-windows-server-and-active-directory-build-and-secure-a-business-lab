@@ -1,0 +1,25 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 27: Group-based access
+Resource: access-matrix.txt
+Purpose: Keep the intended folder-to-group mapping beside the server configuration and compare it with the saved report.
+
+FILE ACCESS MATRIX — FS01 / CORP
+
+Existing staff groups for this example:
+CORP\GG_Finance — Finance staff
+CORP\GG_Sales — Sales staff
+CORP\GG_AllStaff — Finance and Sales staff
+
+Folder                 Share    Ordinary staff access
+D:\Shares\Finance      Finance  CORP\GG_Finance: Modify; CORP\GG_Sales: no ordinary access; do not grant CORP\GG_AllStaff
+D:\Shares\Sales        Sales    CORP\GG_Sales: Modify; CORP\GG_Finance: no ordinary access; do not grant CORP\GG_AllStaff
+D:\Shares\Shared       Shared   CORP\GG_AllStaff: Modify
+
+For every folder: retain SYSTEM and Administrators with Full control applying to this folder, subfolders and files. Apply the listed staff group's Modify permission to this folder, subfolders and files. Review inherited or copied entries and remove ordinary-user grants that contradict the row.
+
+For every share: grant the row's staff group Change and Administrators Full. Confirm each share points to the folder on its row.
+
+Configuration record: save the actual share names, paths, share permissions, and folder permission listings outside the three shares. Compare the saved entries with this matrix; do not record intended entries as though they were observed results.
+
+Lab substitutions: replace FS01, CORP, D:, or group names consistently if your established lab uses different values.
+
+Verified course plan date: 2026-11-04

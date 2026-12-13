@@ -1,0 +1,73 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 38: Backup scope
+Resource: Backup-Scope.txt
+Purpose: Reusable coverage worksheet for the training domain, file server, and required lab records.
+
+BACKUP SCOPE — TRAINING LAB
+
+For each entry, use names and paths read from your own lab. Leave unknown values blank; do not record passwords or recovery secrets.
+
+1. DOMAIN CONTROLLERS — repeat for each controller
+Machine:
+Role:
+Required item: System state, including directory state and SYSVOL
+Source or location: Local system state on the named controller
+Coverage needed: Directory-aware system-state backup
+Critical system volumes also required for the stated recovery goal? If yes, list them:
+Additional required data on this machine, if any:
+Training DNS zone name:
+Zone stored in Active Directory? Record the observed value:
+If a required zone is file-backed, record its file location and coverage:
+Separate backup destination:
+Authorized backup access:
+Evidence to check: Protected machine; backup time; destination; included items; completion status
+Actual backup record:
+
+2. FILE SERVER
+Machine:
+Required business share name and local path — repeat for each share:
+Data folder or containing volume to cover:
+Other required data outside share roots:
+Configuration to cover: Share definitions; share permissions; relevant file and folder permissions
+Access-matrix document location:
+Critical system volumes also required for the stated recovery goal? If yes, list them:
+Separate backup destination:
+Authorized backup access:
+Evidence to check: Protected machine; backup time; destination; included items; completion status
+Actual backup record:
+
+3. PROJECT DOCUMENTS AND SCRIPTS — repeat as needed
+Required item: Topology / server inventory / address plan / access matrix / policy baseline / update records / operating guide / authoritative script
+Owner machine or storage location:
+Exact source path:
+Why it is required:
+Coverage needed:
+Separate backup destination:
+Authorized backup access:
+Evidence to check: Source; backup time; destination; included item; completion status
+Actual backup record:
+
+4. OTHER LAB SERVICES — only if installed
+Machine and service:
+Unique required data:
+Unique required configuration:
+Source paths:
+Coverage needed:
+Separate backup destination:
+Evidence to check:
+Actual backup record:
+
+VM snapshots: Lab convenience only; do not record them as domain-controller system-state backup evidence.
+
+SCOPE CHECK
+[ ] Each domain controller has its own system-state entry.
+[ ] Required critical system volumes are identified separately from data volumes.
+[ ] Every required business folder has an observed source path.
+[ ] File access configuration and its intended access matrix are accounted for.
+[ ] Required DNS zone storage has been checked.
+[ ] Required documents and scripts have known locations.
+[ ] A destination separate from each protected source is identified.
+[ ] Authorized access to protected copies is identified.
+[ ] Evidence fields describe what a future backup record must show.
+[ ] Unverified or unfinished fields remain blank rather than being marked complete.
+
+Verified course plan date: 2026-11-04

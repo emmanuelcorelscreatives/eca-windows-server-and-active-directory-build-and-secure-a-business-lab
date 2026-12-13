@@ -1,0 +1,52 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 36: Guided build: Patching, security and monitoring
+Resource: Stage 6 baseline and sign-in investigation worksheet
+Purpose: Record the running baseline, one controlled failure, the evidence used to diagnose it, and the bounded correction.
+
+OFFLINE TRACK: Use practice/defender-triage/README.md from the course repository root. Work from its supplied fictional JSON only. Record the exercise case, fictional host/account, evidence IDs and times, competing explanations and unresolved checks. Treat any action/retest fields below as NOT PERFORMED; do not collect logs, attempt sign-in or make changes.
+
+LAB IDENTIFIERS
+Domain: __________  Domain controller: __________  Client: __________
+Expected domain DNS server address: __________
+Prepared test account: __________  Named administrative account: __________
+Investigation date and time zone: __________
+
+BASELINE COMPARISON — enter an observed value, not just a check mark
+Item | Recorded expectation | Observed value and source | Observation time | Difference or follow-up
+Server update history and pending restart | __________ | __________ | __________ | __________
+Administrative account used on server | __________ | __________ | __________ | __________
+Domain controller services | __________ | __________ | __________ | __________
+Client address and DNS servers | __________ | __________ | __________ | __________
+Domain-controller service-record lookup | __________ | __________ | __________ | __________
+Client time source and measured offset | __________ | __________ | __________ | __________
+Test-account state | __________ | __________ | __________ | __________
+Affected user's policy report | __________ | __________ | __________ | __________
+
+CONTROLLED TEST SAFETY
+Effective lockout threshold checked: __________
+One test attempt is safe under the prepared account's effective rules: __________
+Do not record or display a password. Stop after one wrong entry or any unexpected lockout warning.
+
+INVESTIGATION TIMELINE
+Time and time zone | Computer | Account | Action or observation | Event ID, code and source if present
+____________ | ____________ | ____________ | ____________ | ____________
+____________ | ____________ | ____________ | ____________ | ____________
+____________ | ____________ | ____________ | ____________ | ____________
+____________ | ____________ | ____________ | ____________ | ____________
+
+DIAGNOSIS
+Observed failed-attempt message: __________
+Account and time matched in domain-controller evidence: __________
+Account and time matched in client evidence: __________
+Account, DNS, time and policy observations that support or compete with the diagnosis: __________
+Cause supported for this test: __________
+Separate baseline differences requiring follow-up: __________
+
+BOUNDED CORRECTION AND RETEST
+Action taken, without including credentials: __________
+Retest time and result: __________
+Signed-in account confirmed by whoami, if sign-in succeeded: __________
+Post-test user policy observation, if available: __________
+Matching successful client event, if available: __________
+Conclusion limited to the account, client and time actually tested: __________
+
+Verified course plan date: 2026-11-04

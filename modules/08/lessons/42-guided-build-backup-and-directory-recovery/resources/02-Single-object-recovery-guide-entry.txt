@@ -1,0 +1,34 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 42: Guided build: Backup and directory recovery
+Resource: Single-object recovery guide entry
+Purpose: Preserve the inputs, actions, checks, and limits of one controlled directory-object recovery.
+
+Controlled recovery record
+Date and time, with time zone: __________
+Training domain: __________
+Writable domain controller queried throughout: __________
+Operator and authorization for controlled deletion: __________
+Recovery input: Active Directory Recycle Bin
+Evidence it was enabled before deletion; captured EnabledScopes: __________
+Backup record location, kept separate from this object-recovery test: __________
+Test object name and account name: __________
+Recorded object GUID: __________
+Recorded SID: __________
+Original distinguished name: __________
+Original Enabled value, description, and test-group membership: __________
+Before-state evidence location: __________
+Deletion command and confirmation record: __________
+Deleted-object query result; GUID, isDeleted, lastKnownParent: __________
+Deleted-state evidence location: __________
+Restore command: Restore-ADObject -Identity $guid -Server $server
+Restore response or error, recorded exactly: __________
+After-state evidence location: __________
+Same GUID? __________  Same SID? __________  Original location? __________
+Test-group membership present? __________  Still disabled? __________
+Description retained? __________
+Outcome: successful single-object recovery / unresolved; specify failed checks: __________
+Scope established: result observed on the named controller for the named object.
+Not established by this test: user sign-in, file-share access, failure or offline restore of a domain controller, and results from every controller.
+Fixture status and planned authorized cleanup: __________
+Store with protected lab documentation; exclude passwords and other secret values.
+
+Verified course plan date: 2026-11-04

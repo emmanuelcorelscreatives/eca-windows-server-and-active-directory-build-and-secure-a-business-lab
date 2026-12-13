@@ -1,0 +1,31 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 19: Challenge and review: Users, groups and delegation
+Resource: Delegation review worksheet
+Purpose: Record predictions, direct action tests, the scope correction, and retest evidence without storing passwords.
+
+LAB DELEGATION REVIEW
+Domain: lab.example
+Parent: OU=Business,DC=lab,DC=example
+Allowed scope: OU=Staff,OU=Business,DC=lab,DC=example
+Excluded scope: OU=Admins,OU=Business,DC=lab,DC=example
+Delegate: LAB\hd.operator; delegated group: GG_Helpdesk_Reset
+Test accounts: staff.probe and admin.probe. Both must be ordinary, nonprivileged, disposable users; admin.probe must not be a member of a protected administrative group.
+
+Prediction: Staff password reset = permitted. Admins password reset = prohibited. Create user in Staff = prohibited.
+
+For each row, complete: phase | acting identity | target and full location | action | expected | observed | evidence file or exact application response.
+BEFORE | ______ | staff.probe; OU=Staff,OU=Business,DC=lab,DC=example | Reset password; require change at next logon | permitted | ______ | ______
+BEFORE | ______ | admin.probe; OU=Admins,OU=Business,DC=lab,DC=example | Reset password | prohibited | ______ | ______
+BEFORE | ______ | create.probe; OU=Staff,OU=Business,DC=lab,DC=example | Attempt to create disabled user; confirm whether object exists | prohibited | ______ | ______
+
+Permission inspection before: object whose permissions were inspected: ______; principal: ______; explicit or inherited: ______; permission and applies-to scope: ______; capture: ______.
+Correction performed by authorized account: ______. Entries removed from Business: ______. Task delegated on Staff: ______. Reason for correction: ______. Permission inspection after: ______. Do not remove unrelated entries or disable inheritance as a shortcut.
+
+AFTER | ______ | staff.probe; OU=Staff,OU=Business,DC=lab,DC=example | Reset password with a new test password | permitted | ______ | ______
+AFTER | ______ | admin.probe; OU=Admins,OU=Business,DC=lab,DC=example | Attempt reset | prohibited | ______ | ______
+AFTER | ______ | create.probe; OU=Staff,OU=Business,DC=lab,DC=example | Attempt creation; confirm whether object exists | prohibited | ______ | ______
+
+Unexpected outcome and investigation: ______.
+Test-account cleanup by authorized administrator: ______.
+Never record test passwords in this worksheet or its captures.
+
+Verified course plan date: 2026-11-04

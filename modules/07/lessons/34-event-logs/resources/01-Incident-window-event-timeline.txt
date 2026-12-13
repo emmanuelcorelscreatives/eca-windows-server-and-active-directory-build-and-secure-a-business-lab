@@ -1,0 +1,34 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 34: Event logs
+Resource: Incident-window event timeline
+Purpose: Record searchable evidence and distinguish observations from possible relationships.
+
+OFFLINE TRACK: Use practice/defender-triage/README.md from the course repository root. Work from its supplied fictional JSON only. Record the exercise case, fictional host/account, evidence IDs and times, competing explanations and unresolved checks. Treat any action/retest fields below as NOT PERFORMED; do not collect logs, attempt sign-in or make changes.
+
+Incident report: ____________________
+Reported date and time zone: ____________________
+Original start: __________  Original end: __________
+Affected client: __________  Domain controller(s) checked: __________  File server checked: __________
+Clock or time-zone differences observed: ____________________
+
+For each relevant record, enter one row:
+Displayed date and time | Time zone | Computer | Log | Event ID | Event record number | Account / service | Significant recorded detail | What this supports | Open question
+________________________ | _________ | ________ | ___ | ________ | ___________________ | _________________ | ___________________________ | __________________ | _____________
+________________________ | _________ | ________ | ___ | ________ | ___________________ | _________________ | ___________________________ | __________________ | _____________
+________________________ | _________ | ________ | ___ | ________ | ___________________ | _________________ | ___________________________ | __________________ | _____________
+
+Group Policy processing, if relevant:
+ActivityID: ____________________
+Start entry: __________  End entry: __________  Warnings or errors within that activity: ____________________
+
+Searches with no relevant result:
+Computer | Log | Start and end searched | Filter used | Result
+________ | ___ | ______________________ | ___________ | ______
+________ | ___ | ______________________ | ___________ | ______
+
+Any widened search range and why: ____________________
+Related records supported by matching account, address, host, and time: ____________________
+Relationships that remain possible but unproven: ____________________
+Protected evidence-file location: ____________________
+Person preparing timeline and date: ____________________
+
+Verified course plan date: 2026-11-04

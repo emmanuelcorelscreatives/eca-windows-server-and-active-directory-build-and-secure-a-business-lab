@@ -1,0 +1,23 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 3: Server setup
+Resource: Server verification commands
+Purpose: Provide the exact local commands used to verify identity, time, network configuration, and console management.
+
+Run the observation commands in elevated Windows PowerShell on the intended server console.
+
+SEPARATE OPTIONAL CHANGE — not a verification command:
+If the observed name differs from the approved inventory, first verify VM identity and console/recovery access. On a new, unpromoted training server only, arrange a restart window and use Rename-Computer with the approved name. Do not rename an existing domain controller from this checklist. Reopen a console and verify hostname after restart. Do not run changes merely to collect evidence.
+
+Get-ComputerInfo -Property WindowsProductName,WindowsVersion,OsBuildNumber
+Get-NetIPConfiguration
+Get-TimeZone
+w32tm /query /source
+w32tm /query /status
+whoami
+Get-LocalGroupMember -Group "Administrators"
+Get-NetFirewallProfile | Select-Object Name,Enabled
+
+Changing the time zone with Set-TimeZone is a separate approved setup action, not proof that the clock is synchronized.
+
+Use w32tm /resync only when an approved time source is configured and reachable. After a resynchronization attempt, repeat both w32tm query commands and record their actual results. The worksheet, rather than a command’s mere completion, is the record of what you verified.
+
+Verified course plan date: 2026-11-04

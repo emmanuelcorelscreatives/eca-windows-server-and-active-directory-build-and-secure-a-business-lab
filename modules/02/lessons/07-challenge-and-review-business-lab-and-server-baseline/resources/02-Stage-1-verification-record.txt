@@ -1,0 +1,40 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 7: Challenge and review: Business lab and server baseline
+Resource: Stage 1 verification record
+Purpose: Capture expected versus observed states, the correction, and any unproven condition.
+
+Lab inventory version/date: ______
+VM and hypervisor: ______
+Evidence collection time and time zone: ______
+
+CONDITION 1 — BOUNDARY
+Expected adapter attachment and count, each VM: ______
+Observed BEFORE, each adapter tab and network name: ______
+Evidence saved at: ______
+Correction and reason: ______
+Observed AFTER, every adapter tab: ______
+Evidence saved at: ______
+
+CONDITION 2 — BASIC CONNECTIVITY
+Expected addresses and prefixes: ______
+Observed BEFORE, Get-NetAdapter and Get-NetIPConfiguration -All on both guests: ______
+Observed BEFORE, Test-Connection in each direction: ______
+Correction and reason, if needed: ______
+Observed AFTER, guest configurations and both directed tests: ______
+Evidence saved at: ______
+
+CONDITION 3 — TIME
+Checked host clock and zone: ______
+Guest clock and zone, BEFORE; collection times: ______
+Comparison after accounting for time zones: ______
+Correction and reason, if needed: ______
+Guest clock and zone, AFTER; collection times: ______
+Comparison after correction: ______
+Evidence saved at: ______
+
+Unproven condition or test limitation, if any: ______
+Corrected inventory version/date: ______
+
+Command reference: Get-NetAdapter reports basic adapter properties; Get-NetIPConfiguration -All includes all interface configurations. ([learn.microsoft.com](https://learn.microsoft.com/en-us/powershell/module/netadapter/get-netadapter?view=windowsserver2025-ps&utm_source=openai))
+For Windows PowerShell, Test-Connection -ComputerName 192.168.50.20 -Count 2 sends two echo requests to that address; a reply alone is not a hypervisor-boundary inspection. ([learn.microsoft.com](https://learn.microsoft.com/en-us/powershell/module/Microsoft.PowerShell.Management/test-connection?view=powershell-5.1&utm_source=openai))
+
+Verified course plan date: 2026-11-04

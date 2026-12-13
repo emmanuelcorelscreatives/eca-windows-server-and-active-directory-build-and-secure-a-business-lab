@@ -1,0 +1,41 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 17: Delegation
+Resource: Narrow delegation checklist
+Purpose: Provide a repeatable check before approving a narrowly scoped account-maintenance delegation.
+
+NARROW DELEGATION CHECKLIST
+
+GRANT
+[ ] Name one approved account-maintenance task.
+[ ] Identify the narrowest organizational unit containing every intended target.
+[ ] Grant the task to a role group rather than directly to a person.
+[ ] Confirm that the role group is not nested in a privileged group.
+[ ] Select only the required task in the Delegation of Control Wizard.
+[ ] Do not select full control or broader account-management tasks for convenience.
+[ ] Record the principal, scope, task, authorizing account, and date.
+
+VERIFY
+[ ] Close the authorizing administrator's console.
+[ ] Start a fresh process under the delegate account.
+[ ] Use whoami to record the active delegate identity.
+[ ] Perform the approved task on an ordinary object inside the scope.
+[ ] Verify the user-facing result of the approved task.
+[ ] Attempt one unrelated task inside the same scope and confirm denial.
+[ ] Attempt the approved task outside the scope and confirm denial.
+[ ] Refresh the directory after a denied create or delete operation.
+[ ] Record expected and actual results without recording passwords.
+
+CORRECT
+[ ] If the approved task fails, check identity, fresh group membership, object location, protected-account status, and password requirements before changing permissions.
+[ ] If an unrelated task succeeds, inspect the role's access entries and broader group memberships.
+[ ] Remove only the unnecessary allow permissions.
+[ ] Do not add an explicit deny as a shortcut.
+[ ] Repeat every verification test after a correction.
+
+APPROVE
+[ ] The approved task succeeds inside the intended scope.
+[ ] Unrelated administration remains unavailable.
+[ ] The approved task fails outside the intended scope.
+[ ] Evidence identifies the account and objects used for each test.
+[ ] Temporary test data has been cleaned up.
+
+Verified course plan date: 2026-11-04

@@ -1,0 +1,40 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 37: Challenge and review: Patching, security and monitoring
+Resource: Failed-sign-in challenge worksheet
+Purpose: Record the seeded change, independently test four competing causes, and preserve the repair and retest evidence.
+
+OFFLINE TRACK: Use practice/defender-triage/README.md from the course repository root. Work from its supplied fictional JSON only. Record the exercise case, fictional host/account, evidence IDs and times, competing explanations and unresolved checks. Treat any action/retest fields below as NOT PERFORMED; do not collect logs, attempt sign-in or make changes.
+
+LAB INVENTORY
+Domain: ____________________  Client: ____________________  Domain controller: ____________________
+Expected client DNS server: ____________________  Controller address: ____________________
+Disposable test account: ____________________  Original account state: ____________________
+Recorded workstation policy baseline: ____________________
+
+TIMELINE
+Baseline sign-in: time __________ result and evidence ______________________________
+Seeded account change: time __________ original state __________ new state __________
+Changed-case sign-in: time __________ exact observed message _________________________
+Evidence collection: time __________
+Single corrective change: time __________ action and authorization ___________________
+Fresh retest: time __________ result and evidence _________________________________
+
+COMPETING CAUSES — enter an observation, then mark supported, contradicted, or unresolved.
+Account: directory state __________ matching event/account/time __________ status and substatus __________ assessment __________
+DNS: client DNS server __________ service-record lookup __________ forced controller discovery __________ assessment __________
+Time: reported source __________ measured offset or test error __________ lab tolerance __________ assessment __________
+Policy: baseline __________ applied computer policy __________ logon-right evidence, if relevant __________ assessment __________
+
+DECISION
+Most strongly supported cause: _________________________________________________
+Evidence that identifies it: __________________________________________________
+Why each alternative fits less well, or what remains unresolved: __________________
+One justified corrective change: _______________________________________________
+Before-and-after account state: _________________________________________________
+Fresh sign-in retest and exact scope of what it proves: ___________________________
+Unproven claims or incomplete checks: __________________________________________
+Never record a password here.
+
+REFERENCE BASIS FOR THE WORKSHEET
+Microsoft documents event 4625 and its disabled-account and logon-right substatus values. ([learn.microsoft.com](https://learn.microsoft.com/windows/security/threat-protection/auditing/event-4625?utm_source=openai)) Microsoft documents the Disable Account and Enable Account actions and notes that disabling an account does not end an existing session. ([learn.microsoft.com](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage-user-accounts-in-windows-server?utm_source=openai)) Microsoft documents domain-controller discovery checks. ([learn.microsoft.com](https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/troubleshoot-domain-controller-location-issues?utm_source=openai)) Microsoft documents the time-comparison command and the usual Kerberos clock tolerance. ([learn.microsoft.com](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/ff799054%28v%3Dws.11%29?utm_source=openai)) Microsoft documents what the gpresult summary reports and how cached domain sign-ins can affect a test when a controller is unavailable. ([learn.microsoft.com](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/gpresult?utm_source=openai))
+
+Verified course plan date: 2026-11-04

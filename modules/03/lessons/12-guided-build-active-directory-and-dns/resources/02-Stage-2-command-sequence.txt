@@ -1,0 +1,69 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 12: Guided build: Active Directory and DNS
+Resource: Stage 2 command sequence
+Purpose: Provide the demonstrated commands in execution order for the example lab.
+
+SAVED LESSON INVENTORY: DC1 10.50.0.10, CLIENT1 10.50.0.20, corp.example.com / CORP. These are lesson 12 saved example values, NOT a continuation using lesson 6 names/addresses verbatim. Read practice/INVENTORY-RECONCILIATION.md at repository root before any command. Do not rename, readdress, repromote or create a second forest to match this example. Stop if the recorded inventory differs; make a reviewed paper substitution map only.
+
+Run in elevated Windows PowerShell on the named machine. Check the displayed adapter name before using "Ethernet"; replace example names and addresses consistently if your Stage 1 inventory differs. Run evidence transcripts only after password prompts have finished.
+
+DC1 — before promotion:
+hostname
+ipconfig /all
+# Stop if the server is already domain joined/promoted or the planned forest already exists.
+# Confirm the static address, no external route, console recovery access and secure DSRM credential process first.
+Install-WindowsFeature -Name AD-Domain-Services -IncludeManagementTools
+$dsrm = Read-Host "Enter the lab DSRM password (secure input)" -AsSecureString
+Test-ADDSForestInstallation -DomainName "corp.example.com" -DomainNetbiosName "CORP" -InstallDns -SafeModeAdministratorPassword $dsrm
+# Review every prerequisite result. Proceed only after resolving errors. Do not transcript password prompts.
+Install-ADDSForest -DomainName "corp.example.com" -DomainNetbiosName "CORP" -InstallDns -SafeModeAdministratorPassword $dsrm
+
+DC1 — after its restart:
+Get-ADDomain | Select-Object DNSRoot,NetBIOSName
+Get-Service -Name DNS,NTDS,Netlogon,KDC
+Get-NetAdapter
+ipconfig /all
+Set-DnsClientServerAddress -InterfaceAlias "Ethernet" -ServerAddresses 10.50.0.10
+ipconfig /all
+New-Item -ItemType Directory -Path C:\LabEvidence -Force
+Start-Transcript -Path "C:\LabEvidence\Stage2-server.txt"
+Get-ADDomain | Select-Object DNSRoot,NetBIOSName
+Get-Service -Name DNS,NTDS,Netlogon,KDC
+ipconfig /all
+Stop-Transcript
+
+CLIENT1 — before joining:
+hostname
+Get-NetAdapter
+ipconfig /all
+Set-DnsClientServerAddress -InterfaceAlias "Ethernet" -ServerAddresses 10.50.0.10
+ipconfig /all
+Resolve-DnsName -Name "_ldap._tcp.dc._msdcs.corp.example.com" -Type SRV -DnsOnly
+nltest /dsgetdc:corp.example.com /force
+New-Item -ItemType Directory -Path C:\LabEvidence -Force
+Start-Transcript -Path "C:\LabEvidence\Stage2-prejoin.txt"
+ipconfig /all
+Resolve-DnsName -Name "_ldap._tcp.dc._msdcs.corp.example.com" -Type SRV -DnsOnly
+nltest /dsgetdc:corp.example.com /force
+Stop-Transcript
+# Stop unless the default DNS query and discovery both show the intended domain/controller.
+# Use a delegated lab join account, not an everyday or production administrator credential.
+Add-Computer -DomainName "corp.example.com" -Credential (Get-Credential) -ErrorAction Stop
+
+# Separate action: restart only after the join succeeds and local console access is available.
+Restart-Computer
+
+CLIENT1 — after its restart, signed in locally:
+Get-CimInstance Win32_ComputerSystem | Select-Object Name,Domain,PartOfDomain
+Test-ComputerSecureChannel -Verbose
+nltest /dsgetdc:corp.example.com /force
+Start-Transcript -Path "C:\LabEvidence\Stage2-postjoin.txt"
+ipconfig /all
+Get-CimInstance Win32_ComputerSystem | Select-Object Name,Domain,PartOfDomain
+nltest /dsgetdc:corp.example.com /force
+Test-ComputerSecureChannel -Verbose
+Stop-Transcript
+
+Optional final check on DC1:
+Get-ADComputer -Identity CLIENT1 | Select-Object Name,Enabled,DNSHostName
+
+Verified course plan date: 2026-11-04

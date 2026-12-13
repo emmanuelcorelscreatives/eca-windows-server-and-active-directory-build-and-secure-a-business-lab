@@ -1,0 +1,97 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 47: Handover
+Resource: Operating-Guide-Template.txt
+Purpose: A concise fill-in handover guide to complete from the lab’s recorded inventory, policy decisions, backup evidence, and procedures.
+
+OPERATING GUIDE
+Lab: [recorded lab name]
+Purpose: [one sentence describing the isolated training environment]
+Document owner: [name or team]
+Last checked: [date]
+Status: DRAFT — replace brackets and check records before handover
+Approved guide and evidence location: [restricted administrator documentation location]
+
+ACCESS NEEDED
+Isolated VM network: [how authorized administrators reach it]
+Administrative access: [authorized role and access-request process; no credentials]
+Documentation and backup access: [authorized roles and request process]
+Lab owner/contact: [approved contact location]
+
+TOPOLOGY
+Forest: [recorded forest name]
+Domain: [recorded domain name]
+Role | Computer name | Address | VM network | OS version
+Domain controller | [inventory] | [inventory] | [inventory] | [inventory]
+File server, if separate | [inventory or same as controller] | [inventory] | [inventory] | [inventory]
+Test client | [inventory] | [inventory] | [inventory] | [inventory]
+Network isolation and permitted external connectivity: [recorded design]
+Domain DNS service: [recorded server]
+Time source: [recorded source]
+Full topology and connectivity records: [approved location and filenames]
+
+POLICY INTENT
+Policy | Intended scope | Expected behavior | Effective-settings evidence
+[policy name] | [users or computers] | [approved behavior] | [report filename]
+[policy name] | [users or computers] | [approved behavior] | [report filename]
+Exceptions and owner: [approved exception or none; owner]
+
+FILE ACCESS
+Folder/share | Intended group | Allowed action | Denied action
+[resource] | [approved group] | [approved action] | [prohibited action]
+Access matrix: [approved location and filename]
+Permitted and prohibited test results: [approved location and filename]
+
+BACKUP COVERAGE
+Domain controller system state: [coverage and server]
+Lab file data: [folders and backup method]
+Configuration records: [coverage or separate protected location]
+Destination: [approved backup location]
+Schedule: [recorded schedule]
+Results reviewer: [owner]
+Last checked backup: [date and time from result record]
+Backup result record: [approved location and filename]
+
+RECOVERY REFERENCES
+Restore authorization: [name or role]
+Directory recovery procedure: [approved location and filename]
+File recovery procedure: [approved location and filename]
+VM rebuild procedure, if used: [approved location and filename]
+Last isolated recovery test: [date and record filename]
+Recorded test outcome: [copy from test record]
+
+ROUTINE TASKS
+Joiner: approved request -> confirm department and access -> follow account procedure -> check intended access -> record result.
+Mover: approved request -> compare old and new access -> follow account procedure -> check and record result.
+Leaver: approved request -> follow disable-and-review procedure -> record authorization and result.
+Account-maintenance procedure: [approved location and filename]
+Task log: [approved location and filename]
+Task owner: [name or role]
+Maintenance task | Frequency | Owner | Record
+Patch review | [schedule] | [owner] | [patch record]
+Backup review | [schedule] | [owner] | [backup record]
+Monitoring review | [schedule] | [owner] | [finding record]
+Guide review after change | [schedule or trigger] | [owner] | [revision record]
+
+OPEN ISSUES AND ESCALATION
+Issue | Effect | Next action | Owner | Review date
+[open item, or none recorded at last review] | [effect] | [action] | [owner] | [date]
+Failed backup contact: [approved contact]
+Unexpected access contact: [approved contact]
+Unavailable domain controller contact: [approved contact]
+Approved contact location: [directory or procedure location]
+
+CREDENTIAL HANDLING
+Never put passwords, recovery keys, secret answers, or sign-in tokens in this guide or task log.
+Approved vault or access-request process: [name or approved location]
+Access owner: [name or role]
+Use authorized individual accounts; request the required administrative access for elevated tasks.
+
+HANDOVER CHECK
+[ ] All machine names, addresses, roles, and network details match the final inventory.
+[ ] Policy intent and access rules match the approved matrix; reports are locatable.
+[ ] Backup coverage, last checked result, and recovery-test record are distinguishable and locatable.
+[ ] Routine tasks have a procedure, owner, frequency where relevant, and record location.
+[ ] Open issues have owners and review dates.
+[ ] No secrets are present; the guide and linked evidence are in the approved restricted location.
+[ ] Remaining unknowns are recorded as open issues rather than presented as established facts.
+
+Verified course plan date: 2026-11-04

@@ -1,0 +1,15 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 25: Challenge and review: Group Policy and endpoint baseline
+Resource: Workstation policy conflict evidence worksheet
+Purpose: Record expected settings, observed report values, the scoped correction, and the reason each competing value was or was not effective.
+
+Use the names in your lab if they differ. Demonstration target: WS-01 in the Workstations organizational unit. Expected computer settings: Interactive logon: Don't display last signed-in = Enabled; Interactive logon: Machine inactivity limit = 900 seconds. Candidate policies: LAB-Workstation-Baseline and LAB-Workstation-Exception.
+
+Before changing a link, record: workstation name and organizational unit; report generation time; whether computer-policy refresh completed; both policy names, link orders, and link states; the effective value and reported source of each setting; any processing error. Preserve C:\PolicyEvidence\before.html.
+
+Correction record: exact organizational unit and policy link changed; original and final Link Enabled state; reason the change affects the intended workstation without editing the policy object; any other computers that might share the link.
+
+After the correction, record: refresh completion; new report generation time; the effective value and reported source of each setting; whether the observed values match the two expected values. Preserve C:\PolicyEvidence\after.html. If either value differs, record the actual value and investigate before marking the case resolved.
+
+Explanation prompts: Before the correction, why can the baseline policy apply while its sign-in value does not win? Why can its inactivity setting still take effect? After the correction, why is the exception's Disabled sign-in value no longer effective? Distinguish a losing setting from a denied policy and from a disabled link. Attach or retain both reports and a record of the final link state.
+
+Verified course plan date: 2026-11-04

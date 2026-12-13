@@ -1,0 +1,41 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 40: Isolated recovery
+Resource: DC01 system-state recovery command sequence
+Purpose: Provide the demonstrated command order while requiring the operator to substitute the actual backup version and stop on mismatches.
+
+Example assumptions: DC01 is the sole domain controller in an isolated training domain; its existing system-state backup is on E:; the restore targets that same Windows installation. Replace DC01 and E: if your recorded lab differs. Replace <your-version> with the exact identifier returned by wbadmin. Do not type the placeholder literally when executing a restore.
+
+Before any boot change: verify a trusted, supported-age AD-aware backup, original installation, protected backup access, working VM console and securely available DSRM credential. Verify every adapter and absence of external/partner connectivity. Retain logs and an approved boot-recovery procedure outside the target VM. A listing is not a successful restore. Do not change DSRM credentials in this transcript.
+
+If recovery fails while safeboot remains set, do not reboot in a loop or improvise a boot edit. Retain console access, preserve the error, and follow the approved boot-recovery/escalation plan; the success-only sequence below does not resolve a failed restore.
+
+Before the recovery-mode reboot, in an elevated Command Prompt:
+hostname
+ver
+powershell -NoProfile -Command "Get-Date -Format o"
+wbadmin get versions -backupTarget:E: -machine:DC01
+wbadmin get items -version:<your-version> -backupTarget:E: -machine:DC01
+bcdedit /set safeboot dsrepair
+shutdown /r /t 0
+
+In Directory Services Restore Mode, sign in at the VM console with .\Administrator and the recovery-mode password. In an elevated Command Prompt:
+powershell -NoProfile -Command "Get-Date -Format o"
+wbadmin get versions -backupTarget:E: -machine:DC01
+Do not paste an automatic restore command here. Construct and review the command using the observed version identifier, backup target and protected machine.
+Base form (NOT runnable with placeholders):
+wbadmin start systemstaterecovery -version:<your-version> -backupTarget:E: -machine:DC01
+
+SYSVOL AUTHORITY GATE: The demonstrated sole-controller case requires a separately documented SYSVOL recovery decision. Append -authsysvol ONLY when an approved, version-appropriate AD recovery plan explicitly requires authoritative SYSVOL. Sole-controller status is not a blanket authorization. If that decision or the actual topology is uncertain, STOP before restore and obtain a reviewed plan. Never use this sequence for a multi-controller, compromised-forest or different-installation recovery.
+
+Read and respond to the actual confirmation prompt. If a job is running, an elevated Command Prompt can query:
+wbadmin get status
+
+Only after successful recovery, in the elevated Command Prompt:
+bcdedit /deletevalue safeboot
+shutdown /r /t 0
+
+After the required normal restart, in an elevated Command Prompt:
+wbadmin start systemstaterecovery -showsummary
+
+Stop before reboot if isolation, server identity, backup identity, backup contents, or recovery credentials are uncertain. Stop and preserve evidence if a required command fails. Never place a password in a command, transcript, screenshot, or test record.
+
+Verified course plan date: 2026-11-04

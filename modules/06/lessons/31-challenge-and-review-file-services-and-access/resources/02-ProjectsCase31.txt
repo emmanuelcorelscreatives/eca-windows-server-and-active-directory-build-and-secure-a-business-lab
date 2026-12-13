@@ -1,0 +1,42 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 31: Challenge and review: File services and access
+Resource: ProjectsCase31.txt
+Purpose: Provide a separate, independently solvable folder-permission challenge and a place to retain the student's evidence.
+
+PROJECTS INDEPENDENT CHALLENGE — ISOLATED LAB
+Work on a separate Projects share. Use ordinary non-administrative test accounts that belong respectively to TRAINING\GG_Projects_RW and TRAINING\GG_Visitors_R, without cross-membership. Record the account names here:
+Projects writer:
+Visitors reader:
+Server and client: FS1 and CLIENT1
+Share: \\FS1\Projects
+Folder: D:\Shares\Projects
+Evidence folder outside the share:
+
+ACCESS MATRIX
+Group | Action | Expected | Before observed and time | After observed and time
+TRAINING\GG_Projects_RW | Read harmless Projects test file | Allow | | 
+TRAINING\GG_Projects_RW | Create a new Projects test file | Allow | | 
+TRAINING\GG_Visitors_R | Read harmless Projects test file | Allow | | 
+TRAINING\GG_Visitors_R | Create a Projects test file | Deny | | 
+
+FIXTURE
+Share Projects: TRAINING\GG_Projects_RW Change; TRAINING\GG_Visitors_R Read; retain the established administrative entry.
+Folder D:\Shares\Projects: TRAINING\GG_Projects_RW Read (planted fault); TRAINING\GG_Visitors_R Read; retain the required administrators and SYSTEM entries. Confirm there are no other applicable entries that change these tests.
+Intended Projects folder permission: TRAINING\GG_Projects_RW Modify; visitors remain Read.
+
+YOUR WORK
+1. Record actual Get-SmbShareAccess -Name Projects and icacls D:\Shares\Projects output before changing permissions. Inspect inheritance and test-account memberships.
+2. From separate fresh client sign-ins, test every matrix row. Record exact outcomes and times; do not replace observed results with expectations.
+3. Check auditing before any test you intend to support with audit events. Retain genuinely matching Security event IDs, record IDs, times, accounts, paths, requested accesses, and outcomes.
+4. Correct the smallest permission entry responsible for the writer's mismatch. Record the original entry, replacement, time, and reason.
+5. Save after snapshots, repeat all four checks, and retain relevant after-test audit evidence. Keep the Visitors write denial as an explicit pass/fail condition.
+
+HINTS, IN ORDER
+Check the writer's current group membership in a fresh sign-in.
+Compare the requested write with the Projects share entry.
+Compare the same write with the Projects folder entry, including inherited permissions.
+Check the visitor at both layers before and after the repair.
+
+ANNOTATED SOLUTION — READ AFTER YOUR ATTEMPT
+The share already grants the Projects group Change, so the share is not the planted limit on that group's write. The folder grants only Read to TRAINING\GG_Projects_RW; Read does not supply the intended file-creation permission. In the folder's Properties > Security > Edit, replace that group's Read-only allowance with Modify, preserving the visitor's Read entry and the required administrative entries. Verify the resulting file-system entries with icacls D:\Shares\Projects and verify the share remains unchanged with Get-SmbShareAccess -Name Projects. A correctly isolated Projects writer should then pass the read and create checks. A visitor should pass read but fail create because the visitor has Read at both layers. Record the actual client and audit outcomes; a permission listing alone is not proof that all four client tests passed.
+
+Verified course plan date: 2026-11-04

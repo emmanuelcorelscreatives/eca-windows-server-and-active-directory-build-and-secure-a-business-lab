@@ -1,0 +1,28 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 44: Joiner/mover/leaver
+Resource: JML evidence capture commands
+Purpose: Capture separate, timestamped directory-state snapshots for the three approved changes.
+
+Run in the same Windows PowerShell session after setting $sam, $supportGroup, $financeGroup, and $evidence as demonstrated. Confirm that $evidence is restricted to authorized administrators before exporting. Do not record passwords.
+
+function Save-JmlState {
+    param([string]$Phase)
+    $u = Get-ADUser -Identity $sam -Properties Department,Title -ErrorAction Stop
+    [pscustomobject]@{
+        Phase         = $Phase
+        RecordedAt    = (Get-Date).ToString('o')
+        SamAccountName = $u.SamAccountName
+        Enabled       = $u.Enabled
+        Department    = $u.Department
+        Title         = $u.Title
+        SupportDirect = [bool](Get-ADGroupMember -Identity $supportGroup | Where-Object DistinguishedName -eq $u.DistinguishedName)
+        FinanceDirect = [bool](Get-ADGroupMember -Identity $financeGroup | Where-Object DistinguishedName -eq $u.DistinguishedName)
+    } | Export-Csv -Path (Join-Path $evidence "$Phase.csv") -NoTypeInformation
+}
+
+After the joiner membership change: Save-JmlState '01-joiner'
+After the mover membership changes: Save-JmlState '02-mover'
+After disabling the leaver and removing the Finance membership: Save-JmlState '03-leaver'
+
+Inspect each file before proceeding. These fields test direct membership in the two named groups; they are not a complete inventory of indirect access or other resources. Do not rerun a phase using the same filename if you need to retain its original evidence; choose a new, clearly dated filename instead. Microsoft documents the account-creation, group-change, account-disable, and membership-query commands used in this workflow. ([learn.microsoft.com](https://learn.microsoft.com/en-us/powershell/module/activedirectory/new-aduser?view=windowsserver2022-ps&utm_source=openai))
+
+Verified course plan date: 2026-11-04

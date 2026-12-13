@@ -1,0 +1,13 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 13: Challenge and review: Active Directory and DNS
+Resource: Domain discovery challenge and evidence record
+Purpose: Independent rebuild assignment, diagnostic hints, and a reusable verification record.
+
+Use a separate isolated copy of the lab and the domain-and-client build procedure from the previous guided lesson. Fill in your own planned domain, controller name and address, client name and address, active adapter, and supplied test account. Preserve the baseline topology and server inventory. Have a partner or prepared fixture change only the client adapter’s DNS server address to a value other than the planned domain DNS server. Do not write a password in this worksheet.
+
+Before changing the fault, record: client IPv4 address; active adapter; configured DNS server; actual result of a service-record query through the client’s default DNS path; actual result of the same query directed to the planned DNS server; and actual forced controller-discovery result. For each test, write what you expected and what you observed. Capture authentic output or screenshots, including failures.
+
+Hints, in order: (1) Compare the active adapter with your topology, not with another adapter. (2) Run the same service-record query once through the default DNS path and once against the planned domain DNS server. (3) If only the direct query answers, inspect the client’s configured DNS server before editing the controller. (4) Read back any adapter change, clear the client resolver cache, and repeat the original tests.
+
+After correction, record: adapter DNS value; default-path service-record result; forced controller-discovery result and controller address; whether a supplied account that has never signed in on this client completes a first domain sign-in; and the account identity and ticket check from that session. Mark each claim as observed, failed, or not tested. Finish with: ‘I changed [adapter and old value] to [planned DNS value] because [before-test comparison]. The repeated [specific tests] showed [actual results].’
+
+Verified course plan date: 2026-11-04

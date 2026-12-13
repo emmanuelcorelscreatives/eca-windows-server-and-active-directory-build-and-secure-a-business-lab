@@ -1,0 +1,56 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 42: Guided build: Backup and directory recovery
+Resource: Controlled deleted-user recovery commands
+Purpose: Run the single-object lab recovery against one writable domain controller, using real returned identifiers.
+
+Use only in the isolated training domain with authorization to create and delete the test object. Run in Windows PowerShell with the Active Directory module and suitable directory permissions. Stop if a precheck or verification differs from the intended state.
+
+Import-Module ActiveDirectory
+$server = [string](Read-Host "Enter the approved writable training controller FQDN")
+$controller = Get-ADDomainController -Identity $server -Server $server -ErrorAction Stop
+$domain = Get-ADDomain -Server $server -ErrorAction Stop
+$controller | Select-Object HostName,Domain,IsReadOnly
+$domain | Select-Object DNSRoot,DistinguishedName
+# Compare the returned controller and domain to the authorized disposable-lab inventory.
+# Stop if read-only, unknown, or not an exact match. Never assume that the local computer is the target DC.
+Get-ADOptionalFeature -Identity 'Recycle Bin Feature' -Server $server | Select-Object Name,EnabledScopes
+
+Proceed only when EnabledScopes is populated on the selected controller and Recycle Bin was enabled before the test deletion.
+
+$container = "CN=Users,$($domain.DistinguishedName)"
+Get-ADUser -Filter 'SamAccountName -eq "RBTestUser01"' -Server $server
+Get-ADGroup -Filter 'SamAccountName -eq "RBTestGroup01"' -Server $server
+
+Proceed only if neither proposed test name exists. Otherwise choose distinct names and apply them consistently below.
+
+New-ADGroup -Name 'RBTestGroup01' -SamAccountName 'RBTestGroup01' -GroupScope Global -GroupCategory Security -Path $container -Server $server
+New-ADUser -Name 'RBTestUser01' -SamAccountName 'RBTestUser01' -Path $container -Description 'Controlled recovery test only' -Enabled $false -Server $server
+Add-ADGroupMember -Identity 'RBTestGroup01' -Members 'RBTestUser01' -Server $server
+$before = Get-ADUser -Identity 'RBTestUser01' -Server $server -Properties MemberOf,Description,Enabled
+$group = Get-ADGroup -Identity 'RBTestGroup01' -Server $server
+$before | Select-Object Name,SamAccountName,ObjectGUID,SID,DistinguishedName,Enabled,Description,MemberOf
+$guid = $before.ObjectGUID
+
+Record the actual GUID, SID, location, disabled state, description, and membership before deleting. Preserve the GUID outside this session.
+
+Do not proceed unless the before-state record identifies the newly created disabled fixture on the approved training controller, and its GUID, description and fixture group match. Preview the exact GUID first. A preview is not deletion authorization.
+
+Remove-ADUser -Identity $guid -Server $server -WhatIf
+# After checking the preview against the fixture record, run the next line separately.
+Remove-ADUser -Identity $guid -Server $server -Confirm -ErrorAction Stop
+Get-ADObject -Identity $guid -IncludeDeletedObjects -Server $server -Properties isDeleted,lastKnownParent | Select-Object Name,ObjectClass,ObjectGUID,DistinguishedName,isDeleted,lastKnownParent
+
+Confirm the returned GUID is the recorded test user and isDeleted is true. Stop if the restorable object is absent or the identity does not match.
+
+Restore-ADObject -Identity $guid -Server $server -ErrorAction Stop
+$after = Get-ADUser -Identity $guid -Server $server -Properties MemberOf,Description,Enabled
+$after | Select-Object Name,SamAccountName,ObjectGUID,SID,DistinguishedName,Enabled,Description,MemberOf
+$before.ObjectGUID -eq $after.ObjectGUID
+$before.SID -eq $after.SID
+$before.DistinguishedName -eq $after.DistinguishedName
+$after.MemberOf -contains $group.DistinguishedName
+$after.Enabled
+$after.Description
+
+Document actual outputs and failures. The restored fixture remains disabled; arrange its eventual removal under your lab cleanup procedure.
+
+Verified course plan date: 2026-11-04

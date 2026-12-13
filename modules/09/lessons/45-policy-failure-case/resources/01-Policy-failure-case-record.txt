@@ -1,0 +1,26 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 45: Policy failure case
+Resource: Policy failure case record
+Purpose: Keep the symptom, evidence, bounded correction, and repeated acceptance check together.
+
+Case identifier:
+Affected computer or user:
+Reported symptom and time:
+Expected policy, source, and setting:
+Before-report file and collection time:
+Before-report computer identity, processing time, applied policies, effective setting, and any stated denial or error:
+Directory object path and collection time:
+Policy link, link state, configured value, and collection time:
+Relevant client processing-log observations and times:
+Proposed cause and evidence supporting it:
+Evidence that would contradict the proposed cause:
+Approved smallest change:
+Change time and actual command or console action:
+Post-change directory path:
+Refresh result and restart time, if required:
+After-report file, collection time, applied policy, winning policy, and effective setting:
+Independent client setting check and actual result:
+Acceptance decision: passed, failed, or not established:
+Unperformed tests or unresolved findings:
+Evidence storage location:
+
+Verified course plan date: 2026-11-04

@@ -1,0 +1,51 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 26: Shares and NTFS
+Resource: Access prediction worksheet
+Purpose: Provide the supplied membership and permission matrix, a reusable two-gate working method, and answers for the lesson’s network-access predictions.
+
+SUPPLIED EXAMPLE — predictions, not observed server results.
+
+Membership
+LAB\Amina: LAB\AllStaff; LAB\FinanceEditors
+LAB\Ben: LAB\AllStaff; LAB\FinanceReaders
+LAB\Casey: LAB\AllStaff; LAB\PublicOwners
+
+Share permissions
+\\FS1\Finance -> D:\Shares\Finance
+  LAB\AllStaff: Read
+  LAB\FinanceEditors: Change
+\\FS1\Public -> D:\Shares\Public
+  LAB\AllStaff: Read
+  LAB\FinanceEditors: Change
+
+NTFS permissions
+D:\Shares\Finance
+  LAB\FinanceEditors: Modify
+  LAB\FinanceReaders: Read & execute
+D:\Shares\Public
+  LAB\AllStaff: Read & execute
+  LAB\FinanceEditors: Modify
+  LAB\PublicOwners: Full control
+
+Assumptions for these questions: All listed entries are Allow entries. The stated NTFS permissions apply to each example document and to ordinary file creation in its folder. No other user or group permission grants, Deny entries, or special file permissions affect the named accounts. Every network question uses the share path shown.
+
+For each action: (1) Identify the account’s applicable groups. (2) Check whether the named share permits that action. (3) Check whether the target folder or document permits it under NTFS. (4) Predict Allowed only if both checks pass for that network request. Record the limiting layer when an action is denied.
+
+Predictions and reasons
+Amina / Finance / Open: Allowed — share Change permits reading; NTFS Modify permits reading.
+Amina / Finance / Edit: Allowed — share Change and NTFS Modify.
+Amina / Finance / Create: Allowed — share Change and NTFS Modify.
+Amina / Finance / Delete example document: Allowed — share Change and applicable NTFS Modify.
+Ben / Finance / Open: Allowed — share Read and NTFS Read & execute.
+Ben / Finance / Edit, Create, or Delete: Denied — share Read and NTFS Read & execute do not grant those actions.
+Casey / Finance / Open, Create, Edit, or Delete: Denied — Casey has share Read through AllStaff, but no applicable NTFS Allow on Finance.
+Amina / Public / Open or Edit: Allowed — share Change through FinanceEditors and NTFS Modify through FinanceEditors.
+Ben / Public / Open: Allowed — share Read and NTFS Read & execute through AllStaff.
+Ben / Public / Edit: Denied — share Read and NTFS Read & execute do not permit editing.
+Casey / Public / Open: Allowed — share Read through AllStaff; NTFS Full control through PublicOwners also permits reading.
+Casey / Public / Edit or Delete: Denied through this share — share Read is the limiting gate despite NTFS Full control.
+
+Changed-rule check: If the Public share’s LAB\AllStaff permission becomes Change and its NTFS permissions stay unchanged, Casey’s Public edit becomes Allowed. Ben’s Public edit remains Denied because NTFS Read & execute does not permit it.
+
+Route check: A local access question about D:\Shares\Public does not use the share-permission gate. Under the supplied NTFS rules, Casey’s Full control permits editing the example document locally. For any actual file with different permissions, evaluate that file’s applicable entries.
+
+Verified course plan date: 2026-11-04

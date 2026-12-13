@@ -1,0 +1,24 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 45: Policy failure case
+Resource: CL01 placement-case commands
+Purpose: Provide the demonstrated commands in before, correction, and after order.
+
+On CL01, elevated PowerShell:
+New-Item -ItemType Directory -Path "C:\LabEvidence\Case45" -Force
+hostname
+gpresult /scope computer /h "C:\LabEvidence\Case45\before.html"
+
+On the management server, administrative PowerShell:
+Get-ADComputer -Identity "CL01" | Select-Object Name,DistinguishedName
+Move-ADObject -Identity "CN=CL01,OU=Staging,DC=ad,DC=example,DC=test" -TargetPath "OU=Workstations,DC=ad,DC=example,DC=test" -WhatIf
+# Run the following action only after the returned object path, target OU, policy link, and preview match the case.
+Move-ADObject -Identity "CN=CL01,OU=Staging,DC=ad,DC=example,DC=test" -TargetPath "OU=Workstations,DC=ad,DC=example,DC=test"
+Get-ADComputer -Identity "CL01" | Select-Object Name,DistinguishedName
+
+On CL01, elevated PowerShell; restart after refresh for this setting:
+gpupdate /target:computer /force
+gpresult /scope computer /h "C:\LabEvidence\Case45\after.html"
+Get-ItemPropertyValue -Path "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System" -Name "InactivityTimeoutSecs"
+
+Use your lab's recorded domain, computer, OU, policy name, and required value in place of this worked example. Keep actual command output and reports; do not fill in expected results as observations.
+
+Verified course plan date: 2026-11-04

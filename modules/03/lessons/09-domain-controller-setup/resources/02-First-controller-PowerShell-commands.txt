@@ -1,0 +1,31 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 9: Domain controller setup
+Resource: First-controller PowerShell commands
+Purpose: Provide the demonstrated commands in execution order for the isolated example lab.
+
+Run Windows PowerShell as administrator on the intended first controller. Replace example names and addresses with your approved lab plan before promotion.
+
+hostname
+Get-NetIPConfiguration
+Get-DnsClientServerAddress -AddressFamily IPv4
+w32tm /query /status
+whoami /groups
+Get-WindowsFeature AD-Domain-Services,DNS
+Install-WindowsFeature AD-Domain-Services -IncludeManagementTools
+$dsrm = Read-Host "Enter the DSRM password" -AsSecureString
+Test-ADDSForestInstallation -DomainName "corp.example.test" -DomainNetbiosName "CORP" -InstallDNS -SafeModeAdministratorPassword $dsrm
+Install-ADDSForest -DomainName "corp.example.test" -DomainNetbiosName "CORP" -InstallDNS -SafeModeAdministratorPassword $dsrm
+
+After promotion and restart, open a new elevated Windows PowerShell session:
+
+Get-WindowsFeature AD-Domain-Services,DNS
+Get-ADDomain -Current LocalComputer | Select-Object DNSRoot,NetBIOSName
+Get-ADDomainController -Identity "LAB-DC1" | Select-Object HostName,IPv4Address,IsGlobalCatalog,Site
+Get-Service NTDS,DNS,KDC,Netlogon,ADWS | Select-Object Name,Status,StartType
+net share
+dcdiag /s:LAB-DC1 /test:Services
+dcdiag /s:LAB-DC1 /test:Advertising
+dcdiag /s:LAB-DC1 /test:SysVolCheck
+
+Proceed from the prerequisite test to promotion only after reviewing its actual messages. Record observed results rather than assuming that each command passes. Never paste a password into a command or evidence file.
+
+Verified course plan date: 2026-11-04

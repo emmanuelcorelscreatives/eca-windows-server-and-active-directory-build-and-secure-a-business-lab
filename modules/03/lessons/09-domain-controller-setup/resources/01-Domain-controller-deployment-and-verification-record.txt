@@ -1,0 +1,29 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 9: Domain controller setup
+Resource: Domain controller deployment and verification record
+Purpose: Record the planned configuration and the observed result of each deployment check without storing credentials.
+
+Planned server name: ______
+Windows Server version and edition observed: ______
+Isolated lab network: ______
+Planned IPv4 address: ______  Observed IPv4 address and adapter: ______
+Planned DNS-client address: ______  Observed address: ______
+Time and time-source baseline check: ______
+Planned domain name: ______  Planned short domain name: ______
+Local administrative access confirmed: ______
+AD DS role installation result and restart requirement: ______
+Forest prerequisite-check outcome and messages retained: ______
+Promotion outcome and completion time: ______
+Post-restart AD DS role state: ______  DNS role state: ______
+Observed domain DNSRoot: ______  Observed NetBIOSName: ______
+Observed controller HostName: ______  IPv4Address: ______  IsGlobalCatalog: ______  Site: ______
+Observed NTDS status: ______  DNS status: ______  KDC status: ______  Netlogon status: ______  ADWS status: ______
+SYSVOL share observed: ______  NETLOGON share observed: ______
+DCDiag Services result and message: ______
+DCDiag Advertising result and message: ______
+DCDiag SysVolCheck result and message: ______
+Outstanding mismatch, owner, and follow-up: ______
+Location of protected diagnostic evidence: ______
+Location of approved credential record: ______
+Never enter the restore-mode password in this worksheet.
+
+Verified course plan date: 2026-11-04

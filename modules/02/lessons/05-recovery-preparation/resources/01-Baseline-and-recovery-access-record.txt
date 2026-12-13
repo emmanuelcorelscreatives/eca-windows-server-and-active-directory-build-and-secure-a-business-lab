@@ -1,0 +1,71 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 5: Recovery preparation
+Resource: Baseline and recovery-access record
+Purpose: A non-secret record to keep outside the lab virtual machines and complete from the topology plan and direct observations.
+
+BASELINE AND RECOVERY-ACCESS RECORD
+Record owner: __________
+Review date and time, including time zone: __________
+Overall status: Planned / Verified / Needs review
+Topology plan name and version: __________
+Record location outside lab virtual machines: __________
+Authorized readers: __________
+Host storage encryption checked by: __________  Date: __________
+Restricted access checked by: __________  Date: __________
+Availability when a lab virtual machine is unavailable: __________
+
+For each section, distinguish the plan from observation. Never mark an untested value Verified.
+
+IDENTITY
+Server or virtual-machine name — Intended: __________  Observed: __________  Status: __________
+Operating-system version — Intended: __________  Observed: __________  Status: __________
+Assigned domain, file, and administrative responsibilities — Intended: __________  Observed, if built: __________  Status: __________
+
+NETWORK
+Lab network and adapter name — Intended: __________  Observed: __________  Status: __________
+Address and subnet mask — Intended: __________  Observed: __________  Status: __________
+Default gateway, if intended — Intended: __________  Observed: __________  Status: __________
+DNS servers — Intended: __________  Observed: __________  Status: __________
+
+TIME
+Time zone — Intended: __________  Observed: __________  Status: __________
+Time source — Intended: __________  Observed: __________  Status: __________
+
+UPDATES AND MANAGEMENT
+Windows Update configuration — Intended: __________  Observed: __________  Status: __________
+Last-installed-update information shown by server — Observed: __________  Checked at: __________
+Remote management — Intended: __________  Observed: __________  Status: __________
+Remote Desktop — Intended: __________  Observed: __________  Status: __________
+Planned management method: __________
+
+VERIFICATION ENTRY — repeat for each checked item
+Checked at, including time zone: __________
+Server: __________
+Source, such as Server Manager Local Server, ipconfig /all, or w32tm /query /status: __________
+Relevant observation: __________
+Matches intended state? Yes / No / Not yet determined
+Mismatch, decision, and owner if applicable: __________
+
+ACCESS MAP — pointers only; never enter secret values
+Access purpose or role: __________
+Authorized requester: __________
+Approved vault or protected storage location, or Storage not assigned: __________
+Item identifier, if assigned: __________
+Emergency access approver: __________
+Pointer last checked by and at: __________
+Status: Planned / Verified / Needs review
+Repeat for the virtual-machine host, server administrative sign-in, and any recovery or encryption access the chosen setup requires.
+
+LAB RESET POINTS — record only points actually created
+Machine: __________  Reset-point name: __________  Created at: __________
+Purpose: Lab reset aid. Do not count this entry as proof of directory recovery coverage.
+
+FINAL REVIEW
+[ ] Record contains no passwords, recovery keys, one-time codes, or security-question answers.
+[ ] Planned values and observed values are distinguishable.
+[ ] Each Verified item has a dated observation and source.
+[ ] Unresolved mismatches are marked Needs review.
+[ ] Credential pointers lead only to approved protected storage.
+[ ] Record is available outside the lab virtual machines.
+[ ] Storage access and encryption have been checked before calling the record secure.
+
+Verified course plan date: 2026-11-04

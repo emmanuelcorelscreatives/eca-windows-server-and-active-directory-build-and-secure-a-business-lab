@@ -1,0 +1,18 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 28: Auditing
+Resource: File-access audit commands
+Purpose: Keep the demonstrated checks and controlled read together; substitute confirmed lab names and paths.
+
+On the file server, in elevated PowerShell:
+Get-SmbShare -Name 'Finance' | Select-Object Name,Path
+Set-Content -LiteralPath 'C:\Shares\Finance\audit-probe.txt' -Value 'Audit probe'
+Get-Item -LiteralPath 'C:\Shares\Finance\audit-probe.txt'
+auditpol /get /subcategory:"File System"
+
+On the client, signed in as the authorized test account:
+whoami
+Get-Date
+Get-Content -LiteralPath '\\FS1\Finance\audit-probe.txt'
+
+Run the auditpol check again on the file server after applying audit policy. The Set-Content path is an example: use the Path returned for your Finance share. In Event Viewer on the file server, inspect Windows Logs > Security and filter for event ID 4663; match the actual account, local file path, read right, and test time.
+
+Verified course plan date: 2026-11-04

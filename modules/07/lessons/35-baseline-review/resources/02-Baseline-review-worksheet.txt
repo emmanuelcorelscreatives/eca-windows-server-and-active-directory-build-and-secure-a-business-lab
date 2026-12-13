@@ -1,0 +1,30 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 35: Baseline review
+Resource: Baseline review worksheet
+Purpose: Record repeatable comparisons, evidence, and a disposition for each meaningful difference.
+
+OFFLINE TRACK: Use practice/defender-triage/README.md from the course repository root. Work from its supplied fictional JSON only. Record the exercise case, fictional host/account, evidence IDs and times, competing explanations and unresolved checks. Treat any action/retest fields below as NOT PERFORMED; do not collect logs, attempt sign-in or make changes.
+
+Server reviewed: __________
+Approved baseline document and revision: __________
+Reviewer: __________
+Review date, time, and offset: __________
+Transcript file path: __________
+
+Repeat this entry for each check: identity; network category; DNS servers on the active lab adapter; applicable firewall profile; Remote Desktop setting and policy; Remote Desktop firewall rules; local Administrators membership; business shares and paths; share rights where a planned share exists.
+
+Check: __________
+Intended value and baseline location: __________
+Observed value, including exact field, account, or rule: __________
+Command or interface used: __________
+Evidence location and review time: __________
+Assessment — Match / Difference / Unresolved: __________
+Why the difference matters in this lab: __________
+Supported proposed correction, if applicable: __________
+Documented limitation or decision needed, if applicable: __________
+Responsible administrator or approval reference: __________
+Fresh observation after an approved correction, with time and evidence: __________
+
+Completion check: Correct server identified? __________  Conclusions tied to observations? __________  Every difference has a proposed correction or documented limitation? __________
+
+
+Verified course plan date: 2026-11-04

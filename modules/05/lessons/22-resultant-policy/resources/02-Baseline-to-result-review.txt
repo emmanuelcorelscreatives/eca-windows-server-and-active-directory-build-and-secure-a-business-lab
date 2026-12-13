@@ -1,0 +1,25 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 22: Resultant policy
+Resource: Baseline-to-result review
+Purpose: Record intended settings beside observed report evidence without guessing at missing results.
+
+Training workstation: ____________________
+Signed-in user checked, if applicable: ____________________
+Computer report filename and generation time: ____________________
+User report filename and generation time, if applicable: ____________________
+
+Repeat for each baseline item:
+Baseline setting name: ____________________
+Scope: computer / user
+Intended value: ____________________
+Report examined: ____________________
+Expected Group Policy object name: ____________________
+Object status in that report: applied / denied / not found in either list
+Denial reason, copied exactly if shown: ____________________
+Reported setting value: ____________________ / not shown
+Winning Group Policy object, if shown: ____________________
+Comparison: matches / differs / not shown
+One-sentence finding distinguishing intended value from reported result: ____________________
+
+An applied object does not by itself prove that a particular value won. A denied object is different from an object absent from both lists. Record only values and reasons present in the saved report.
+
+Verified course plan date: 2026-11-04

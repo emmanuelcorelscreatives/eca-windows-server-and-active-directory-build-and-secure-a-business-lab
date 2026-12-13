@@ -1,0 +1,51 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 3: Server setup
+Resource: Server starting-configuration record
+Purpose: Record observed settings and distinguish completed checks from pending work without storing secrets.
+
+SERVER STARTING-CONFIGURATION RECORD
+
+Check date and time: ____________________
+Recorded by, using approved account name or role: ____________________
+
+IDENTITY
+Planned server name: ____________________
+Observed name after restart: ____________________
+Workgroup shown: ____________________
+Operating-system product: ____________________
+Operating-system version and build: ____________________
+Connected lab adapter: ____________________
+Planned address: ____________________
+Observed IPv4 address: ____________________
+Observed gateway, if configured: ____________________
+Configured name servers, if any: ____________________
+Identity discrepancies or pending actions: ____________________
+
+TIME
+Selected and verified time zone: ____________________
+Reported time source: ____________________
+Last successful synchronization shown, if available: ____________________
+Resynchronization attempted? Result or reason not attempted: ____________________
+Time status: verified synchronized / not verified / pending correction
+
+UPDATES
+Approved update source available during check? ____________________
+Check date and time: ____________________
+Windows Update message after final check: ____________________
+Relevant installed update identifiers and installation dates: ____________________
+Restart requested? Completed and rechecked? ____________________
+Update status: checked and no action shown / installation or restart pending / check failed / not checked
+
+MANAGEMENT ACCESS
+Permitted management path: ____________________
+Account or role used for console check, without password: ____________________
+Elevated console check completed? ____________________
+Server Manager remote-management status observed: ____________________
+Remote Desktop status observed: ____________________
+Firewall profile states observed: ____________________
+Remote connection tested? If applicable, approved source and actual result: ____________________
+
+Outstanding mismatches, errors, and owner of the next action: ____________________
+
+Do not enter passwords, recovery keys, or other secrets.
+
+Verified course plan date: 2026-11-04

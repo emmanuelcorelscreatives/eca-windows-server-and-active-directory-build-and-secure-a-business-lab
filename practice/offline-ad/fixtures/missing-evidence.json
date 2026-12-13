@@ -1,0 +1,88 @@
+{
+  "synthetic": true,
+  "baseline": {
+    "computer": "FS1",
+    "domain": "corp.example.test",
+    "dns_ipv4": [
+      "10.50.10.10"
+    ],
+    "firewall_enabled": true,
+    "rdp_enabled": false,
+    "business_shares": [
+      "Finance",
+      "Operations",
+      "Shared"
+    ]
+  },
+  "observation": {
+    "state": {
+      "computer": "FS1",
+      "domain": "corp.example.test",
+      "dns_ipv4": [
+        "10.50.10.10"
+      ],
+      "firewall_enabled": true,
+      "rdp_enabled": false,
+      "business_shares": [
+        "Finance",
+        "Operations",
+        "Shared"
+      ]
+    },
+    "collected_at": "2026-12-01T10:00:00Z",
+    "evidence": ""
+  },
+  "recovery": {
+    "input": "recycle_bin",
+    "recycle_bin_enabled_before": true,
+    "deleted_guid": "00000000-0000-4000-8000-000000000032",
+    "is_deleted": true,
+    "before": {
+      "guid": "00000000-0000-4000-8000-000000000032",
+      "sid": "S-1-5-21-111-222-333-1032",
+      "parent": "OU=RecoveryReady,DC=corp,DC=example,DC=test",
+      "enabled": true,
+      "groups": [
+        "GG_Operations_Read"
+      ]
+    },
+    "after": {
+      "guid": "00000000-0000-4000-8000-000000000032",
+      "sid": "S-1-5-21-111-222-333-1032",
+      "parent": "OU=RecoveryReady,DC=corp,DC=example,DC=test",
+      "enabled": true,
+      "groups": [
+        "GG_Operations_Read"
+      ]
+    },
+    "collected_at": "2026-12-01T10:20:00Z",
+    "evidence": "",
+    "functional": {
+      "directory_health": {
+        "result": "PASS",
+        "collected_at": "2026-12-01T10:30:00Z",
+        "evidence": "SYNTHETIC directory_health observation"
+      },
+      "dns_discovery": {
+        "result": "PASS",
+        "collected_at": "2026-12-01T10:30:00Z",
+        "evidence": "SYNTHETIC dns_discovery observation"
+      },
+      "fresh_sign_in": {
+        "result": "PASS",
+        "collected_at": "2026-12-01T10:30:00Z",
+        "evidence": "SYNTHETIC fresh_sign_in observation"
+      },
+      "permitted_read": {
+        "result": "PASS",
+        "collected_at": "2026-12-01T10:30:00Z",
+        "evidence": "SYNTHETIC permitted_read observation"
+      },
+      "prohibited_denied": {
+        "result": "PASS",
+        "collected_at": "2026-12-01T10:30:00Z",
+        "evidence": "SYNTHETIC prohibited_denied observation"
+      }
+    }
+  }
+}

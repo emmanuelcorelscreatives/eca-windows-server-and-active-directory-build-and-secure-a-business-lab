@@ -1,0 +1,7 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 30: Guided build: File services and access
+Resource: Technical references
+Purpose: Command and event definitions supporting the lab instructions.
+
+Microsoft documentation for share creation and inspection: ([learn.microsoft.com](https://learn.microsoft.com/en-us/powershell/module/smbshare/new-smbshare?view=windowsserver2022-ps&utm_source=openai)) File permission command syntax: ([learn.microsoft.com](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/icacls?utm_source=openai)) Audit policy command syntax: ([learn.microsoft.com](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/auditpol-set?utm_source=openai)) Event 5145 and its share-level failure limit: ([learn.microsoft.com](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-5145?utm_source=openai)) Security event queries: ([learn.microsoft.com](https://learn.microsoft.com/en-us/powershell/scripting/samples/creating-get-winevent-queries-with-filterhashtable?view=powershell-7.6&utm_source=openai))
+
+Verified course plan date: 2026-11-04

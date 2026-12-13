@@ -1,0 +1,47 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 6: Guided build: Business lab and server baseline
+Resource: Stage 1 inventory and evidence worksheet
+Purpose: Separate intended settings from observations and retain the location of each check.
+
+Date and time of inspection: __________
+Host operating system and edition: __________
+Hyper-V enabled: observed __________
+Host physical memory / available disk space at precheck: __________ / __________
+Switch planned: LAB-PRIVATE; type: Private
+Switch observed name and type: __________ / __________
+Host switch evidence: __________
+Host adapter evidence: __________
+
+SERVER
+Hyper-V name planned / observed: LAB-DC1 / __________
+Windows computer name observed: __________
+Operating system and edition observed: __________
+Intended role: planned domain controller; current role observed: __________
+Address and prefix planned / observed: 10.50.10.10/24 / __________
+IPv4 default gateway observed: __________
+Memory planned / observed: 4 GB / __________
+Virtual processors planned / observed: 2 / __________
+Virtual disk maximum planned / observed: 80 GB / __________
+Adapter count and switch observed: __________ / __________
+Peer ping observed and evidence location: __________ / __________
+Guest IP and route evidence locations: __________ / __________
+
+CLIENT
+Hyper-V name planned / observed: LAB-CL1 / __________
+Windows computer name observed: __________
+Operating system and edition observed: __________
+Intended role: training client; current role observed: __________
+Address and prefix planned / observed: 10.50.10.20/24 / __________
+IPv4 default gateway observed: __________
+Memory planned / observed: 4 GB / __________
+Virtual processors planned / observed: 2 / __________
+Virtual disk maximum planned / observed: 80 GB / __________
+Adapter count and switch observed: __________ / __________
+Peer ping observed and evidence location: __________ / __________
+Guest IP and route evidence locations: __________ / __________
+
+Mismatch or unfinished check, with evidence location: __________
+Credential storage: refer to the separate protected record; do not enter passwords here.
+
+Switch behavior and Windows 11 virtual-machine requirements: ([learn.microsoft.com](https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/features-terminology?utm_source=openai))
+
+Verified course plan date: 2026-11-04

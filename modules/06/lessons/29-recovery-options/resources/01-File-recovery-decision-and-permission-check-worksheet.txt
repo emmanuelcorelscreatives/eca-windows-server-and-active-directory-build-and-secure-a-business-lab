@@ -1,0 +1,33 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 29: Recovery options
+Resource: File-recovery decision and permission-check worksheet
+Purpose: Record a real file-recovery decision and the separate checks needed before calling it complete.
+
+Incident file and original path: ______
+Reported deletion or unwanted-change window: ______
+Replacement file already present at original path? Yes / No / Unknown
+Needed contents or last known good edit: ______
+
+Candidate sources checked:
+Approved existing copy — location, date, contents checked: ______
+Shared-folder Previous Versions — suitable folder version and date, or none listed: ______
+File backup — backup location, recovery point, file coverage confirmed: ______
+
+Chosen source and why its point in time is suitable: ______
+Review location separate from live folder: ______
+Candidate name and contents checked against request: ______
+Work possibly newer than the chosen point: ______
+Publish decision and destination: ______
+Existing destination protected from unintended overwrite? ______
+
+Permissions at final path:
+Destination-folder access entries and inheritance inspected: ______
+Recovered-file owner and access entries inspected: ______
+Existing share name and share access entries inspected: ______
+Entries compared with the intended group-access matrix: ______
+Authorized test account, action attempted, observed result: ______
+Unauthorized test account, prohibited action attempted, observed result: ______
+Any failed or untested check requiring follow-up: ______
+
+Useful Windows Server commands, with real values taken from your own lab: "wbadmin get versions" inventories backup versions; "Get-Acl -LiteralPath $finalFile | Format-List Owner,Access" inspects a file in the disposable exercise; "Get-SmbShare | Select-Object Name,Path" lists existing shares; "Get-SmbShareAccess -Name $shareName" inspects the selected share. Previous Versions can expose earlier shared-folder contents when a suitable shadow copy exists. ([learn.microsoft.com](https://learn.microsoft.com/en-us/windows/compatibility/previous-versions-ui-removed?utm_source=openai)) Windows Server Backup lists available backup versions and supports file recovery to an alternate location. ([learn.microsoft.com](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wbadmin-get-versions?utm_source=openai)) Its file-recovery options can affect whether backed-up access control lists are restored. ([learn.microsoft.com](https://learn.microsoft.com/da-dk/windows-server/administration/windows-commands/wbadmin-start-recovery?utm_source=openai)) File and folder access entries can be inspected with Get-Acl, while Get-SmbShareAccess inspects share rights. ([learn.microsoft.com](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.security/get-acl?view=powershell-7.3&utm_source=openai))
+
+Verified course plan date: 2026-11-04

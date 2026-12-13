@@ -1,0 +1,13 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 24: Guided build: Group Policy and endpoint baseline
+Resource: Workstation evidence commands
+Purpose: Provide the exact workstation-side commands used in the demonstrated computer-policy check.
+
+Run in an elevated Command Prompt on the workstation being tested:
+
+gpupdate /target:computer /force
+mkdir C:\Stage4Evidence
+gpresult /scope computer /h C:\Stage4Evidence\WKST-01-policy.html /f
+
+Open C:\Stage4Evidence\WKST-01-policy.html in Microsoft Edge. Replace WKST-01 in the filename if your planned workstation has a different name. Read the actual command responses and confirm the computer identity and processing time inside the generated report.
+
+Verified course plan date: 2026-11-04

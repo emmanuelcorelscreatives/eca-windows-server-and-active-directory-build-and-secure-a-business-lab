@@ -1,0 +1,33 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 49: Challenge and review: Capstone business administration
+Resource: Final submission and self-review
+Purpose: Index the completed lab evidence, assess the handover, and identify conditions that must be corrected before completion.
+
+FINAL SUBMISSION INDEX
+[ ] Topology, controller and client inventory, and approved baseline: ______
+[ ] Access and delegation record: ______
+[ ] Operating guide and tested revision: ______
+[ ] Routine-change card, approval, starting state, operator actions, and verified account state: ______
+[ ] Diagnostic card, initial client evidence, decision, authorized correction, repeat tests, and original-symptom result: ______
+[ ] Observer record identifying the second administrator, or clearly marked role-based rehearsal: ______
+[ ] Recovery evidence from the completed build: ______
+[ ] Remaining limitations, failed or untested checks, and assigned follow-up: ______
+[ ] Shared copies checked for passwords, recovery secrets, private keys, and unnecessary identifying details.
+
+SELF-REVIEW — ENTER EARNED POINTS AND EVIDENCE REFERENCES
+Subject competence: ___ / 25. Evidence: ______
+Integration across identity, client, policy, file access, and recovery as applicable to the completed lab: ___ / 25. Evidence: ______
+Validation and failure handling, including before-and-after results and unresolved failures: ___ / 25. Evidence: ______
+Decision quality, including scope, authorization, and evidence-based correction: ___ / 15. Evidence: ______
+Handover clarity and independent operator result: ___ / 10. Evidence: ______
+Total: ___ / 100.
+Suggested threshold: at least 70 / 100 AND every applicable course-stage acceptance condition met. An unsafe access grant, material integrity error, or unsupported claim requires correction regardless of score.
+
+FINAL CLAIM CHECK
+What a second administrator independently completed: ______
+What was rehearsed by one person instead: ______
+What the captured evidence directly shows: ______
+What remains an inference or untested: ______
+Corrections completed and retested: ______
+Open limitations and next owner: ______
+
+Verified course plan date: 2026-11-04

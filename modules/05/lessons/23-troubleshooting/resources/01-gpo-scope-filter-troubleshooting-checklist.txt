@@ -1,0 +1,47 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 23: Troubleshooting
+Resource: gpo-scope-filter-troubleshooting-checklist.txt
+Purpose: A repeatable evidence and correction checklist for a missing Group Policy setting caused by scope or filtering.
+
+GPO SCOPE AND FILTER TROUBLESHOOTING CHECKLIST
+
+[ ] Record the affected user or computer.
+[ ] Record the client name.
+[ ] Record the expected GPO name.
+[ ] Record the expected setting and observed behavior.
+[ ] Identify whether the setting is under User Configuration or Computer Configuration.
+[ ] Run the matching gpresult scope and preserve a before-state report.
+[ ] Classify the expected GPO as APPLIED, DENIED, or MISSING.
+
+If APPLIED:
+[ ] Confirm that the expected setting appears in the report.
+[ ] Check whether another applied GPO controls the same setting.
+[ ] Do not change scope unless scope evidence identifies a problem.
+
+If DENIED:
+[ ] Record the denial reason.
+[ ] For a security denial, compare Security Filtering with the intended user, computer, or security group.
+[ ] Verify both Read and Apply Group Policy permissions.
+[ ] Check for an explicit Deny permission.
+[ ] For a WMI-filter denial, compare the attached WMI filter with the supplied design.
+
+If MISSING:
+[ ] Verify the target object's actual OU path.
+[ ] Compare that path with every location listed under the GPO's Links section.
+[ ] Confirm that the intended link is enabled.
+[ ] Check the target OU's Group Policy Inheritance view.
+
+Before correcting:
+[ ] State the specific evidence-supported cause.
+[ ] Choose the smallest correction that fixes that cause.
+[ ] Do not move an account, enable Enforced, broaden filtering, or edit policy settings without supporting evidence.
+
+After correcting:
+[ ] Confirm the final GPO links and filters in Group Policy Management.
+[ ] Refresh the matching user or computer policy side.
+[ ] Preserve a separate after-state gpresult report.
+[ ] Confirm that the GPO is applied.
+[ ] Confirm that the expected setting appears in the report.
+[ ] Repeat the original behavioral test.
+[ ] Record the correction and the verified result.
+
+Verified course plan date: 2026-11-04

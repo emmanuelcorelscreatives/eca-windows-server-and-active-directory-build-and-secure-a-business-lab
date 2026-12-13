@@ -1,0 +1,43 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 31: Challenge and review: File services and access
+Resource: FinanceCase31.txt
+Purpose: Record the supplied Finance fixture, original fault, client checks, correction, and retained evidence without confusing expected behavior with observations.
+
+FINANCE ACCESS CASE — ISOLATED LAB
+Use your existing lab names if they differ. Do not record passwords.
+Server: FS1
+Client: CLIENT1
+Share: \\FS1\Finance
+Folder: D:\Shares\Finance
+Protected evidence location: D:\LabEvidence\FinanceCase31
+Test identities: TRAINING\fin.test in TRAINING\GG_Finance_RW; TRAINING\hr.test in TRAINING\GG_HR_RW. Test identities have no administrative or unintended Finance membership.
+
+INTENDED MATRIX
+Identity | Action | Expected | Before observed and time | After observed and time
+fin.test | Open designated harmless Finance test file | Allow | | 
+fin.test | Create a new Finance test file | Allow | | 
+hr.test | Open Finance folder | Deny | | 
+hr.test | Create a Finance test file, if folder opens | Deny | | 
+
+INTENDED PERMISSION ENTRIES
+Share Finance: TRAINING\GG_Finance_RW Change; TRAINING\GG_HR_RW Read; existing administrators Full.
+Folder D:\Shares\Finance: TRAINING\GG_Finance_RW Modify; administrators and SYSTEM retain required administrative access; no applicable HR access through explicit, inherited, or other group entries.
+PLANTED CHANGE: Finance share entry for TRAINING\GG_Finance_RW is Read rather than Change. Do not change the HR or administrative entries.
+
+EVIDENCE TO RETAIN
+Case start time and time zone:
+Before share snapshot: Run Get-SmbShareAccess -Name Finance; save actual output as before-share.txt.
+Before folder snapshot: Run icacls D:\Shares\Finance; save actual output as before-folder.txt. Inspect inherited grants in folder Properties > Security > Advanced.
+Audit-policy check: auditpol /get /subcategory:"Detailed File Share"; auditpol /get /subcategory:"File System". Record actual settings and whether the folder has a matching audit entry.
+Before events: Export only genuine relevant Security events; retain event record ID, time, account, object/share, requested access, and result. Record when a corresponding event was not collected.
+Correction performed and time:
+After share snapshot: Run Get-SmbShareAccess -Name Finance; save actual output as after-share.txt.
+After client checks: Use fresh, separate sign-ins; record actual results and times in the matrix.
+After events: Export genuinely matching Security events and associate each with a specific test.
+Correction rationale: Finance was limited to Read at the share even though its folder entry allowed Modify. Replace only that share entry with Change. Verify that HR still cannot access Finance.
+
+REVIEW
+Did every observed positive and negative result match the matrix?
+Did the other share entries and folder grants remain intact?
+Which event records support which individual test? Do not treat an absent audit event as proof that access was allowed or denied.
+
+Verified course plan date: 2026-11-04

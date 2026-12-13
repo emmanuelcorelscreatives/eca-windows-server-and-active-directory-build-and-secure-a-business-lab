@@ -1,0 +1,11 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 14: Identity lifecycle
+Resource: Identity lifecycle command
+Purpose: Provide the exact read-only directory query used before and after disabling the training account.
+
+Run on a domain-joined system with the Active Directory PowerShell module available, using an account permitted to read the user:
+
+Get-ADUser -Identity 'maya.ortiz' -Properties DisplayName | Select-Object Name,DisplayName,SamAccountName,Enabled,DistinguishedName
+
+Run the command once after creating the account and again after disabling it. Record the actual returned identity, location, and Enabled value each time; do not substitute an expected value for an observed result.
+
+Verified course plan date: 2026-11-04

@@ -1,0 +1,35 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 4: Roles
+Resource: Role-map worksheet
+Purpose: Record planned machine responsibilities, administrative identities, and boundaries beside the lab topology.
+
+Copy the blank section into a text file and replace the brackets with your own topology names. Entries describe planned responsibilities; they do not create services, accounts, or permissions.
+
+BLANK ROLE MAP
+[domain-controller name] | directory + internal DNS | [dedicated domain-admin identity]
+[file-server name] | business files | [dedicated file-admin identity]
+[client name] | routine use and access tests | [everyday identity]
+
+[dedicated domain-admin identity] | domain and domain-controller changes only
+[dedicated file-admin identity] | file-server maintenance only
+[everyday identity] | routine client work
+
+Boundary | no business files on [domain-controller name]
+Boundary | no domain-admin identity for routine file-server tasks
+Boundary | no administrative identity for routine client browsing
+
+Review: Every planned machine has a primary job. Each server has an identified administrative identity. Routine work has a separate identity. Any planned machine that does not yet exist is marked as planned, not present.
+
+WORKED EXAMPLE
+DC01 | directory + internal DNS | lab-domain-admin
+FS01 | business files | lab-file-admin
+CLIENT01 | routine use and access tests | lab-user
+
+lab-domain-admin | domain and DC01 changes only
+lab-file-admin | FS01 maintenance only
+lab-user | routine work on CLIENT01
+
+Boundary | no business files on DC01
+Boundary | no domain admin for routine FS01 file tasks
+Boundary | no admin account for routine browsing on CLIENT01
+
+Verified course plan date: 2026-11-04

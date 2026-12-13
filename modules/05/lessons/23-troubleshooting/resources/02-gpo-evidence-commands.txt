@@ -1,0 +1,37 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 23: Troubleshooting
+Resource: gpo-evidence-commands.txt
+Purpose: Commands used to collect before-and-after policy evidence in the demonstrated lab.
+
+CLIENT USER-SCOPE EVIDENCE
+
+whoami
+
+gpresult /scope user /h "%USERPROFILE%\Desktop\user-policy-before.html" /f
+
+gpupdate /target:user /force
+
+gpresult /scope user /h "%USERPROFILE%\Desktop\user-policy-after.html" /f
+
+reg query "HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer" /v NoControlPanel
+
+control.exe
+
+CLIENT COMPUTER-SCOPE ALTERNATIVES
+Run these from an elevated Command Prompt when the affected setting is under Computer Configuration.
+
+gpresult /scope computer /h "%USERPROFILE%\Desktop\computer-policy-before.html" /f
+
+gpupdate /target:computer /force
+
+gpresult /scope computer /h "%USERPROFILE%\Desktop\computer-policy-after.html" /f
+
+DOMAIN CONTROLLER OBJECT-LOCATION CHECK
+Run in Windows PowerShell on a domain controller or management computer with the Active Directory module.
+
+Get-ADUser "emmanuel.corels" -Properties DistinguishedName | Select-Object SamAccountName, DistinguishedName
+
+For a computer target:
+
+Get-ADComputer "CL1" -Properties DistinguishedName | Select-Object Name, DistinguishedName
+
+Verified course plan date: 2026-11-04

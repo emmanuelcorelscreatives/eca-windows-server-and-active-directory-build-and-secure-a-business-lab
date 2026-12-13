@@ -1,0 +1,41 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 41: Verification
+Resource: Post-recovery verification record
+Purpose: Record expected conditions before testing and preserve observed directory, sign-in, and file-access evidence afterward.
+
+POST-RECOVERY VERIFICATION RECORD
+Recovery test identifier: __________
+Recovery completed at: __________  Verification started at: __________
+Domain and controller(s): __________
+Client and file server: __________
+Baseline record location: __________
+
+Before testing, copy the EXPECTED result for each row from your pre-recovery baseline. The example names below are illustrative; replace them with your lab names. Leave ACTUAL, STATUS, and EVIDENCE empty until each test runs.
+
+Status values: PASS = observed result matches the recorded expectation; FAIL = mismatch; NOT TESTED = check could not be completed; NOT APPLICABLE = topology does not require the check.
+
+01 | DC1 | Administrator | dcdiag /s:DC1 /test:Advertising | EXPECTED: controller advertises required roles | ACTUAL: __________ | STATUS: __________ | TIME: __________ | EVIDENCE: __________ | LIMIT: this controller and test only
+02 | DC1 | Administrator | dcdiag /s:DC1 /test:Services | EXPECTED: required services pass | ACTUAL: __________ | STATUS: __________ | TIME: __________ | EVIDENCE: __________ | LIMIT: service test, not user sign-in
+03 | DC1 | Administrator | dcdiag /s:DC1 /test:SysVolCheck | EXPECTED: SYSVOL ready | ACTUAL: __________ | STATUS: __________ | TIME: __________ | EVIDENCE: __________ | LIMIT: readiness, not file-by-file access
+04 | DC1 | Administrator | dcdiag /s:DC1 /test:DNS /DnsBasic | EXPECTED: basic domain DNS tests pass | ACTUAL: __________ | STATUS: __________ | TIME: __________ | EVIDENCE: __________ | LIMIT: server-side check
+05 | DC1 | Administrator | fin.read and sales.read directory queries | EXPECTED: named accounts present and enabled as recorded | ACTUAL: __________ | STATUS: __________ | TIME: __________ | EVIDENCE: __________ | LIMIT: named accounts only
+06 | DC1 and other controller if present | Administrator | repadmin /showrepl DC1 and corresponding partner check | EXPECTED: no failed post-recovery inbound attempts, if applicable | ACTUAL: __________ | STATUS: __________ | TIME: __________ | EVIDENCE: __________ | LIMIT: mark NOT APPLICABLE for one controller
+07 | CLIENT1 | Administrator | nltest /dsgetdc:corp.example.com /force | EXPECTED: planned controller discovered | ACTUAL: __________ | STATUS: __________ | TIME: __________ | EVIDENCE: __________ | LIMIT: discovery, not user authentication
+08 | CLIENT1 | Administrator | Test-ComputerSecureChannel | EXPECTED: True | ACTUAL: __________ | STATUS: __________ | TIME: __________ | EVIDENCE: __________ | LIMIT: member-computer trust
+09 | CLIENT1 | fin.read | interactive sign-in, whoami, whoami /groups | EXPECTED: account signs in with intended identity and relevant groups | ACTUAL: __________ | STATUS: __________ | TIME: __________ | EVIDENCE: __________ | LIMIT: this account and session
+10 | CLIENT1 to FILE1 | fin.read | \\FILE1\Departments\Finance\recovery-check.txt | EXPECTED: read permitted; content matches recorded value __________ | ACTUAL: __________ | STATUS: __________ | TIME: __________ | EVIDENCE: __________ | LIMIT: this path and read operation
+11 | CLIENT1 to FILE1 | fin.read | \\FILE1\Departments\Shared\recovery-check.txt | EXPECTED: read permitted; content matches recorded value __________ | ACTUAL: __________ | STATUS: __________ | TIME: __________ | EVIDENCE: __________ | LIMIT: this path and read operation
+12 | CLIENT1 | sales.read | interactive sign-in and whoami | EXPECTED: account signs in with intended identity | ACTUAL: __________ | STATUS: __________ | TIME: __________ | EVIDENCE: __________ | LIMIT: this account and session
+13 | CLIENT1 to FILE1 | sales.read | \\FILE1\Departments\Finance\recovery-check.txt | EXPECTED: read denied | ACTUAL: __________ | STATUS: __________ | TIME: __________ | EVIDENCE: __________ | LIMIT: missing path or unreachable server does not establish denial
+14 | CLIENT1 to FILE1 | sales.read | \\FILE1\Departments\Shared\recovery-check.txt | EXPECTED: read permitted; content matches recorded value __________ | ACTUAL: __________ | STATUS: __________ | TIME: __________ | EVIDENCE: __________ | LIMIT: this path and read operation
+
+Failure or limitation: __________
+Affected check numbers: __________
+Original evidence preserved at: __________
+Corrective action, if performed later: __________
+Separate retest time and evidence: __________
+Overall conclusion supported by completed checks: __________
+Claims not established by these checks: __________
+
+Protect the record and screenshots according to your lab’s credential-handling rules. Do not include passwords.
+
+Verified course plan date: 2026-11-04

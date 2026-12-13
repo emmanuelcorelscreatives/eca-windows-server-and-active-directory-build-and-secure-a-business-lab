@@ -1,0 +1,87 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 39: Restore choices
+Resource: AD Restore Choice Worksheet
+Purpose: Guide a learner through selecting and justifying an AD-aware recovery path before any restore is attempted.
+
+AD RESTORE CHOICE WORKSHEET
+
+INCIDENT RECORD
+Domain or forest:
+Incident date and time:
+Detected date and time:
+Affected object, domain controller, domain, or forest:
+Known-good state required:
+Has the change replicated? Yes / No / Unknown
+Security compromise suspected? Yes / No / Unknown
+
+CURRENT DIRECTORY STATE
+Healthy writable domain controllers:
+Unhealthy or unavailable domain controllers:
+Replication evidence reviewed:
+Is there a trustworthy current directory replica? Yes / No / Unknown
+
+RECYCLE BIN CHECK
+Was Active Directory Recycle Bin enabled before the deletion? Yes / No / Unknown
+Is the exact object visible in Deleted Objects? Yes / No
+Is the object still within its recovery period? Yes / No / Unknown
+Does restoring the original object preserve an identity referenced by permissions? Yes / No
+
+BACKUP CHECK
+Backup source:
+Protected domain controller:
+Backup version identifier:
+Backup time:
+Backup predates the incident? Yes / No
+System state included? Yes / No / Unknown
+Backup produced by an AD-aware backup process? Yes / No / Unknown
+Backup age is within the tombstone lifetime? Yes / No / Unknown
+Backup represents a trusted state? Yes / No / Unknown
+DSRM password available and tested? Yes / No
+Same protected server and operating-system instance available? Yes / No
+Full-server recovery required because of hardware or operating-system loss? Yes / No / Unknown
+
+AUTHORITY DECISION
+Choose one primary path:
+[ ] Active Directory Recycle Bin restore
+[ ] Non-authoritative domain-controller restore
+[ ] Backup-based authoritative object or subtree restore
+[ ] Forest recovery
+
+Selected data scope:
+Replication direction after recovery:
+[ ] Healthy partners update the recovered domain controller
+[ ] Restored object data replicates outward
+[ ] Isolated trusted backup becomes the forest starting state
+
+Why this path is the smallest supported recovery:
+
+Why the other paths are not selected:
+
+Potential rollback exposure:
+
+Post-recovery checks required:
+[ ] Object location
+[ ] Object SID or other identity
+[ ] Group membership
+[ ] File or application access
+[ ] AD replication
+[ ] DNS and domain-controller services
+[ ] SYSVOL where relevant
+[ ] Event logs
+[ ] Documented user-impact test
+
+WORKED CASE
+Domain: corp.contoso.com
+Incident: GG-Finance-Approvers deleted at 10:20
+Replication: Deletion reached DC1 and DC2
+Directory state: Both writable domain controllers are healthy
+Recycle Bin: Enabled before deletion; object is present in Deleted Objects
+Backup: DC1 system state from 02:00
+Selected path: Active Directory Recycle Bin restore
+Reason: It restores the original group with its directory identity and avoids rolling a domain controller back to the backup time.
+Replication implication: The restored object is a current directory change and replicates to the other domain controller.
+Rejected non-authoritative restore: The healthy partner already contains the deletion, so the deletion would win again.
+Rejected backup-based authoritative restore: It is a valid fallback if Recycle Bin is unavailable, but it is broader and can replace post-backup object changes with 02:00 values.
+Rejected forest recovery: The forest and both domain controllers remain healthy.
+Rejected VM checkpoint: It is not a replacement for Recycle Bin or an AD-aware backup strategy.
+
+Verified course plan date: 2026-11-04

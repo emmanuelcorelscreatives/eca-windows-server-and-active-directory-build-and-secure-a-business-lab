@@ -1,0 +1,21 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 17: Delegation
+Resource: Delegate-context commands
+Purpose: Open Active Directory Users and Computers under the controlled delegate account and verify the active identity.
+
+REM Open Active Directory Users and Computers in the current security context
+dsa.msc
+
+REM Start a fresh Command Prompt under the controlled delegate account
+runas /user:CORP\helpdesk.jordan cmd.exe
+
+REM Run these commands inside the new delegate Command Prompt
+whoami
+dsa.msc
+
+REM Expected identity returned by whoami
+corp\helpdesk.jordan
+
+REM The runas command requests the password interactively.
+REM Do not place a password in a command, script, screenshot, or test record.
+
+Verified course plan date: 2026-11-04

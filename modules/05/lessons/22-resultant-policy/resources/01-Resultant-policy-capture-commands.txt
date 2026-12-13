@@ -1,0 +1,19 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 22: Resultant policy
+Resource: Resultant-policy capture commands
+Purpose: Generate separate computer and signed-in-user reports on the training workstation.
+
+On the training workstation, in an elevated Command Prompt:
+mkdir C:\PolicyEvidence
+gpresult /scope computer /h C:\PolicyEvidence\workstation-rsop.html
+start "" C:\PolicyEvidence\workstation-rsop.html
+
+In a non-elevated Command Prompt opened in the intended user's signed-in session:
+gpresult /scope user /h "%USERPROFILE%\Documents\user-rsop.html"
+start "" "%USERPROFILE%\Documents\user-rsop.html"
+
+To create review notes in the elevated Command Prompt:
+notepad C:\PolicyEvidence\review-notes.txt
+
+Use a new report filename for a later capture if you want to preserve the earlier one. Read command errors before drawing conclusions from a report.
+
+Verified course plan date: 2026-11-04

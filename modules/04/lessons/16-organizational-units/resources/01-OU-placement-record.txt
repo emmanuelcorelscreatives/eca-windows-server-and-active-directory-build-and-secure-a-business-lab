@@ -1,0 +1,23 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 16: Organizational units
+Resource: OU placement record
+Purpose: Record the structure and verify representative objects against their intended administrative or future policy scope.
+
+Training domain: ____________________
+
+OU path | Purpose | Intended object types | Observed objects or empty
+Business | Parent for lab-managed objects | Child OUs | ____________________
+Business/People | Organizing parent for accounts | Child OUs | ____________________
+Business/People/Staff | Scope for routine staff-account maintenance | Lab staff users | ____________________
+Business/People/AdminAccounts | Separate location for lab-created administrative accounts | Lab administrative users | ____________________
+Business/Devices | Organizing parent for computers | Child OUs | ____________________
+Business/Devices/Workstations | Future workstation-policy scope | Joined client computers | ____________________
+Business/Devices/MemberServers | Separate location for non-domain-controller servers | Joined member-server computers, if any | ____________________
+Business/Groups | Location for lab-created access-group objects | Lab-created groups | ____________________
+
+Check the actual directory path of one staff account: ____________________
+Check the actual directory path of the joined client: ____________________
+Check the actual directory path of one lab-created group, if present: ____________________
+Confirm that the domain controller remains in the existing Domain Controllers OU: ____________________
+Note any object left in its original location and why: ____________________
+
+Verified course plan date: 2026-11-04

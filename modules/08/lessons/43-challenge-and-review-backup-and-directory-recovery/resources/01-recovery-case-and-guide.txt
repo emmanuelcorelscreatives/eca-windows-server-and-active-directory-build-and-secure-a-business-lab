@@ -1,0 +1,70 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 43: Challenge and review: Backup and directory recovery
+Resource: recovery-case-and-guide.txt
+Purpose: Provide the two recovery cases, an evidence record, hints, and an annotated solution pattern without supplying invented results.
+
+BACKUP AND DIRECTORY RECOVERY — CHANGED CASE
+
+Use only disposable accounts and the isolated course lab. Both accounts must have been deleted after Active Directory Recycle Bin was enabled. The lab preparer records each account's ObjectGUID, SID, enabled state, direct group memberships, domain, approved destination, permitted test file, and prohibited test file before deletion. The preparer deletes the account, then renames its former parent organizational unit as specified below. Keep the pre-deletion record available, but do not include a password in this worksheet.
+
+Worked case: lab.restore
+Recorded former parent: RecoveryHolding
+Renamed, approved existing destination: RecoveryReady
+Expected group in the example: GG_Operations_Read
+Example permitted test: read the designated file in \\FS1\Operations
+Example prohibited test: attempt the designated file in \\FS1\Finance; access should be denied
+Pre-deletion ObjectGUID: [copy from actual preparer record]
+Pre-deletion SID: [copy from actual preparer record]
+Expected enabled state: [copy from actual preparer record]
+Domain, client, controller, file server, and test-file names: [copy from actual lab inventory]
+
+Independent case: lab.audit
+Recorded former parent: AuditHolding
+Renamed, approved existing destination: AuditReady
+Expected group and enabled state: [copy from actual preparer record]
+Permitted share and designated file: [copy from actual case record]
+Prohibited share and designated file: [copy from actual case record]
+Pre-deletion ObjectGUID and SID: [copy from actual preparer record]
+Domain, client, controller, and file server: [copy from actual lab inventory]
+
+EVIDENCE RECORD — make a separate copy for each case
+Case account:
+Operator and authorized recovery account:
+Domain and controller queried:
+Start time and time zone:
+Pre-deletion ObjectGUID, SID, location, enabled state, and groups:
+Expected permitted file read:
+Expected prohibited file attempt:
+Deleted-object search command, time, number of matches, ObjectGUID, and lastKnownParent:
+Former-parent check and actual result:
+Approved-destination check and actual result:
+Selected restore command and WhatIf result:
+Actual restore attempt, time, and result or exact error:
+Correction or retry, reason, command, and result:
+Live ObjectGUID, SID, enabled state, location, and groups:
+Services check, time, and relevant result:
+DNS basic check, time, and relevant result:
+Replication check and controller coverage, or not applicable to this single-controller lab:
+Client and fresh online sign-in time:
+whoami /user, whoami /groups, and klist tgt observations:
+Permitted file, action, time, and actual result:
+Prohibited file, action, time, and actual result:
+Mismatch between expected and observed state, if any:
+Claims supported by these results:
+Claims not tested; state what additional test each would require:
+Evidence files and location:
+
+HINTS FOR THE INDEPENDENT CASE
+One matching name is not enough if it conflicts with the recorded ObjectGUID. Confirm that the destination exists before restoring. Preview is not a completed restore. If client behavior conflicts with directory properties, test a new sign-in while a domain controller is available. Keep a failed attempt and its correction in the guide.
+
+ANNOTATED SOLUTION PATTERN — compare steps, not assumed outcomes
+1. Select exactly the deleted lab.audit object whose ObjectGUID matches the pre-deletion record. If no unique match exists, stop and investigate; do not guess.
+2. Compare its lastKnownParent with the recorded AuditHolding location. Check whether that former parent still exists. Verify the approved AuditReady destination independently.
+3. Preview Restore-ADObject for the selected ObjectGUID with -TargetPath pointing to the verified AuditReady distinguished name. Record the preview and confirm the destination against the case record.
+4. Run that selected restore with -ErrorAction Stop. Preserve its actual result or error. If correction is needed, record the original attempt, the reason, and the retry; do not silently replace the account.
+5. Query the live account. Compare its ObjectGUID, SID, enabled state, location, and expected groups with the pre-deletion record. Write down every difference.
+6. Record actual controller services and DNS basic-check findings. Where the lab has multiple controllers, check replication and the controller serving the client. Do not mark replication as passed in a single-controller lab.
+7. On the connected domain client, start a fresh lab.audit sign-in. Record the identity, session groups, ticket observation, and time without recording the password.
+8. Attempt the designated permitted file read and prohibited file access. Record each actual result separately. A successful permitted read does not excuse an unexpectedly permitted prohibited read.
+9. State only what these observations establish. Mark unperformed checks not tested, including any untested system-state restore, untested files, other clients, and other controllers. A virtual-machine snapshot reset is not evidence of deleted-object recovery.
+
+Verified course plan date: 2026-11-04

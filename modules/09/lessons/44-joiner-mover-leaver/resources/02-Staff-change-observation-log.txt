@@ -1,0 +1,40 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 44: Joiner/mover/leaver
+Resource: Staff-change observation log
+Purpose: Keep approvals, directory snapshots, fresh-session tests, and observed outcomes together without storing credentials.
+
+Lab change reference: ______
+Account name and domain: ______
+Evidence directory and authorized readers checked by: ______  Time: ______
+
+JOINER
+Approved by / effective time: ______
+Requested department, title, group, and resource operations: ______
+Account-created and enabled-state check / time: ______
+Directory snapshot filename / captured time: ______
+Fresh client session / sign-in and password-change observation: ______
+Support operation attempted / observed result / time: ______
+Finance operation attempted / observed result / time: ______
+Difference between expected and observed state, if any: ______
+
+MOVER
+Approved by / effective time: ______
+Old group removed / new group added / profile change: ______
+Directory snapshot filename / captured time: ______
+Old session signed out / new session identified / time: ______
+Support operation attempted / observed result / time: ______
+Finance operation attempted / observed result / time: ______
+Difference between expected and observed state, if any: ______
+
+LEAVER
+Approved by / effective time: ______
+Account disabled / Finance membership removed / time: ______
+Directory snapshot filename / captured time: ______
+Old client session signed out / fresh sign-in attempt and actual response / time: ______
+Difference between expected and observed state, if any: ______
+
+Review: Identify the same account across all three snapshots. List any other groups, services, active sessions, or resources that these checks did not test: ______
+Operator and review date: ______
+
+Never enter a temporary or changed password in this log. A fresh sign-in matters because an existing session's group context may not match a later directory membership change. ([learn.microsoft.com](https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/audit-group-membership?utm_source=openai))
+
+Verified course plan date: 2026-11-04

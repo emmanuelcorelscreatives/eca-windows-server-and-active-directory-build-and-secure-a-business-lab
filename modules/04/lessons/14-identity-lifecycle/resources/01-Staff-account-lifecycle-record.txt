@@ -1,0 +1,34 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 14: Identity lifecycle
+Resource: Staff account lifecycle record
+Purpose: Record the intended state and the state observed after each controlled account change.
+
+Use one row per event. Do not record passwords.
+
+Training domain: __________
+Account container: __________
+
+Event 1 — Joiner
+Person and exact logon name: __________
+Request or authorization reference: __________
+Intended state: __________
+Change performed: __________
+Observed full name and logon name: __________
+Observed container: __________
+Observed Account is disabled setting: __________
+Observed Get-ADUser Enabled value: __________
+Check date and time: __________
+Mismatch or follow-up, if any: __________
+
+Event 2 — Simulated departure
+Person and exact logon name: __________
+Request or authorization reference: __________
+Intended state: __________
+Change performed: __________
+Observed Account is disabled setting: __________
+Observed Get-ADUser Enabled value: __________
+Check date and time: __________
+Mismatch or follow-up, if any: __________
+
+Only mark an event complete when the observed identity and state match its request. An account-state check is not evidence of a successful sign-in or the end of an existing session.
+
+Verified course plan date: 2026-11-04

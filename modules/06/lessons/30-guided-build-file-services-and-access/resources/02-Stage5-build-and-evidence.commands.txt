@@ -1,0 +1,66 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 30: Guided build: File services and access
+Resource: Stage5-build-and-evidence.commands
+Purpose: Reproducible Windows PowerShell build and evidence commands for fresh, isolated lab folders and shares.
+
+# Run on FS1 in elevated Windows PowerShell. Inspect existing folders and shares first; creation commands are for a fresh lab build.
+Test-Path 'C:\LabShares'
+Get-SmbShare -Name Finance,Operations,Shared -ErrorAction SilentlyContinue
+New-Item -ItemType Directory -Path 'C:\LabShares\Finance','C:\LabShares\Operations','C:\LabShares\Shared' -Force
+Set-Content 'C:\LabShares\Finance\finance-sample.txt' 'Synthetic Finance sample'
+Set-Content 'C:\LabShares\Operations\operations-sample.txt' 'Synthetic Operations sample'
+Set-Content 'C:\LabShares\Shared\shared-sample.txt' 'Synthetic staff sample'
+Get-ChildItem 'C:\LabShares' -Recurse
+
+# Use only on the fresh folders described above. Inspect each command response.
+icacls 'C:\LabShares\Finance' /inheritance:r /grant:r 'NT AUTHORITY\SYSTEM:(OI)(CI)F' 'BUILTIN\Administrators:(OI)(CI)F' 'TRAINING\GG_Finance:(OI)(CI)M'
+icacls 'C:\LabShares\Operations' /inheritance:r /grant:r 'NT AUTHORITY\SYSTEM:(OI)(CI)F' 'BUILTIN\Administrators:(OI)(CI)F' 'TRAINING\GG_Operations:(OI)(CI)M'
+icacls 'C:\LabShares\Shared' /inheritance:r /grant:r 'NT AUTHORITY\SYSTEM:(OI)(CI)F' 'BUILTIN\Administrators:(OI)(CI)F' 'TRAINING\GG_Staff:(OI)(CI)RX'
+icacls 'C:\LabShares\Finance'
+icacls 'C:\LabShares\Operations'
+icacls 'C:\LabShares\Shared'
+icacls 'C:\LabShares\Finance\finance-sample.txt'
+icacls 'C:\LabShares\Operations\operations-sample.txt'
+icacls 'C:\LabShares\Shared\shared-sample.txt'
+
+New-SmbShare -Name Finance -Path 'C:\LabShares\Finance' -ChangeAccess 'TRAINING\GG_Finance' -FullAccess 'BUILTIN\Administrators' -FolderEnumerationMode AccessBased
+New-SmbShare -Name Operations -Path 'C:\LabShares\Operations' -ChangeAccess 'TRAINING\GG_Operations' -FullAccess 'BUILTIN\Administrators' -FolderEnumerationMode AccessBased
+New-SmbShare -Name Shared -Path 'C:\LabShares\Shared' -ReadAccess 'TRAINING\GG_Staff' -FullAccess 'BUILTIN\Administrators' -FolderEnumerationMode AccessBased
+Get-SmbShare -Name Finance,Operations,Shared | Select-Object Name,Path,FolderEnumerationMode
+Get-SmbShareAccess -Name Finance,Operations,Shared
+
+# Keep this PowerShell session open: the event query below uses $testStart.
+$testStart = Get-Date
+$testStart
+auditpol /set /subcategory:"Detailed File Share" /success:enable /failure:enable
+auditpol /get /subcategory:"Detailed File Share"
+
+# After client tests, inspect events before exporting them. An empty or unrelated query is not test evidence.
+Get-WinEvent -FilterHashtable @{LogName='Security'; Id=5145; StartTime=$testStart} | Select-Object TimeCreated,RecordId,Id,Message
+New-Item -ItemType Directory -Path 'C:\LabEvidence' -Force
+Get-SmbShare -Name Finance,Operations,Shared | Select-Object Name,Path,FolderEnumerationMode | Export-Csv 'C:\LabEvidence\stage5-shares.csv' -NoTypeInformation
+Get-SmbShareAccess -Name Finance,Operations,Shared | Export-Csv 'C:\LabEvidence\stage5-share-access.csv' -NoTypeInformation
+icacls 'C:\LabShares' /save 'C:\LabEvidence\stage5-acl.txt' /t
+Get-WinEvent -FilterHashtable @{LogName='Security'; Id=5145; StartTime=$testStart} | Select-Object TimeCreated,RecordId,Id,Message | Export-Csv 'C:\LabEvidence\stage5-events.csv' -NoTypeInformation
+
+# Windows 11 client: sign in separately as each account; record each actual result.
+# As TRAINING\fin.test:
+whoami
+whoami /groups
+Get-Content '\\FS1\Finance\finance-sample.txt'
+Set-Content '\\FS1\Finance\fin-access-test.txt' 'Synthetic Finance write test'
+Get-Content '\\FS1\Finance\fin-access-test.txt'
+Get-Content '\\FS1\Operations\operations-sample.txt'
+Get-Content '\\FS1\Shared\shared-sample.txt'
+Set-Content '\\FS1\Shared\fin-write-test.txt' 'This creation should be denied'
+
+# Sign out. As TRAINING\ops.test:
+whoami
+whoami /groups
+Get-Content '\\FS1\Operations\operations-sample.txt'
+Set-Content '\\FS1\Operations\ops-access-test.txt' 'Synthetic Operations write test'
+Get-Content '\\FS1\Operations\ops-access-test.txt'
+Get-Content '\\FS1\Finance\finance-sample.txt'
+Get-Content '\\FS1\Shared\shared-sample.txt'
+Set-Content '\\FS1\Shared\ops-write-test.txt' 'This creation should be denied'
+
+Verified course plan date: 2026-11-04

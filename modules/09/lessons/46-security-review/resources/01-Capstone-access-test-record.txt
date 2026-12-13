@@ -1,0 +1,26 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 46: Security review
+Resource: Capstone access-test record
+Purpose: Record expected and observed permitted and prohibited actions without replacing test evidence with a general security claim.
+
+Lab/domain: __________  Client: __________  Management machine: __________  Review date and time zone: __________
+
+Before testing: Confirm each test identity and target object; confirm each known test file exists; record the original Office values for both directory test accounts. Keep passwords out of this record.
+
+For every row, complete: Acting account | Target and exact path or object | Operation | Expected permit/deny | Actual result or exact error | Timestamp | Evidence filename | Discrepancy or inconclusive reason | Retest reference.
+
+1. Sales test account | Sales known test file | Read | Permit
+2. Sales test account | Finance known test file | Read | Deny
+3. Finance test account | Finance known test file | Read | Permit
+4. Finance test account | Sales known test file | Read | Deny
+5. Limited delegate | Sales test account in delegated organizational unit | Change the specifically delegated field | Permit
+6. Limited delegate | Finance test account outside delegated scope | Attempt the same field change | Deny; verify field unchanged
+7. Ordinary account | Sales test account | Attempt the same field change | Deny; verify field unchanged
+8. Authorized administrative account | Finance test account | Change the test field | Permit
+
+For an unexpected result: Preserve the original observation; identify what to check; document any change; repeat the affected permitted and prohibited pair as new rows. Mark missing files, authentication failures, and connectivity errors inconclusive rather than denied.
+
+Cleanup: Restore each original directory field value, including an originally empty value; remove any marker files created for a separate write test; read back restored values; record cleanup evidence separately.
+
+Final claim: State only which named accounts performed which named operations on which targets, with the observed outcomes and timestamps.
+
+Verified course plan date: 2026-11-04

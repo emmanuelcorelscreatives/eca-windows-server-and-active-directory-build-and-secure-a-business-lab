@@ -1,0 +1,27 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 48: Guided build: Capstone business administration
+Resource: Capstone start and inventory templates
+Purpose: Text to adapt and save locally when assembling the delivery folder.
+
+START-HERE.txt
+Training domain: lab.example.test
+Isolation: [Describe the isolated virtual network and whether it has any routed connection.]
+Machines: DC1 10.77.20.10; FS1 10.77.20.20; WKS1 10.77.20.30. Replace with observed lab values.
+Topology and inventory: C:\Capstone\01-Topology
+Numbered earlier-stage evidence: C:\Capstone\02-Stage-Evidence
+Working configuration records: C:\Capstone\03-Configuration
+Acceptance sheet and observed outputs: C:\Capstone\04-Acceptance
+Restore-test record and post-recovery outputs: C:\Capstone\05-Recovery
+Operating and diagnostic guide: C:\Capstone\06-Handover
+Read order: topology and inventory; configuration and decisions; acceptance sheet and its linked evidence; recovery record; operating guide.
+Authorized credential procedure: [Reference the approved secret-storage process; do not paste a secret.]
+Backup location and authorized access procedure: [Record in protected handover material.]
+
+INVENTORY.txt
+Machine | Expected role | Expected address | Observed name/address | Evidence file | Checked at
+DC1 | Domain controller and internal DNS | 10.77.20.10 | [observe] | [path] | [time]
+FS1 | Department file server | 10.77.20.20 | [observe] | [path] | [time]
+WKS1 | Domain-joined test client | 10.77.20.30 | [observe] | [path] | [time]
+Domain | Training domain | lab.example.test | [observe] | [path] | [time]
+Network isolation boundary | [expected] | [not applicable] | [observe] | [path] | [time]
+
+Verified course plan date: 2026-11-04

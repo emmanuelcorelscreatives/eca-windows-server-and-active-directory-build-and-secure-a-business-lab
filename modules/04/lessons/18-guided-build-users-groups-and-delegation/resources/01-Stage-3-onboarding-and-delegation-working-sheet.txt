@@ -1,0 +1,40 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 18: Guided build: Users, groups and delegation
+Resource: Stage 3 onboarding and delegation working sheet
+Purpose: Provide the synthetic request, repeatable evidence commands, and a blank test record without storing passwords.
+
+SYNTHETIC REQUEST — adapt names to your established domain and earlier OU/group plan before making changes.
+Domain: corp.example.com
+OU layout: Staff > Sales; Staff > Support; Operations; Groups.
+Maya Chen: maya.chen; OU Staff/Sales; department group SG_Sales.
+Leo Ortiz: leo.ortiz; OU Staff/Support; department group SG_Support.
+Help Desk Operations: helpdesk.ops; OU Operations; member of SG_Helpdesk_Reset.
+Delegation: apply to Staff; principal SG_Helpdesk_Reset; task Reset user passwords and force password change at next logon. Do not select account creation or group-membership management.
+
+BUILD CHECKS
+[ ] Confirm OU locations against the existing plan.
+[ ] Confirm SG_Sales, SG_Support, and SG_Helpdesk_Reset are Global Security groups; create only missing groups.
+[ ] Create helpdesk.ops separately and add it to SG_Helpdesk_Reset.
+[ ] Create Maya and Leo in their respective child OUs with distinct, private temporary passwords and User must change password at next logon selected.
+[ ] Add each staff account to only its requested department group; inspect Member Of and group Members.
+[ ] Delegate the one password-reset task to SG_Helpdesk_Reset at Staff.
+[ ] Test a reset on Maya under helpdesk.ops, recording the actual outcome; do not include any password.
+
+EVIDENCE COMMANDS — run in Windows PowerShell with the ActiveDirectory module available, using an account permitted to read the objects. Replace the domain DN and object names if your earlier lab plan differs. Run the inventory again after the test.
+New-Item -ItemType Directory -Path 'C:\LabEvidence\Stage3' -Force
+'maya.chen','leo.ortiz','helpdesk.ops' | ForEach-Object { Get-ADUser -Identity $_ -Properties Enabled,DistinguishedName } | Select-Object Name,SamAccountName,Enabled,DistinguishedName | Export-Csv -Path 'C:\LabEvidence\Stage3\accounts.csv' -NoTypeInformation
+'SG_Sales','SG_Support','SG_Helpdesk_Reset' | ForEach-Object { $group = $_; Get-ADGroupMember -Identity $group | Select-Object @{Name='Group';Expression={$group}},Name,SamAccountName } | Export-Csv -Path 'C:\LabEvidence\Stage3\group-members.csv' -NoTypeInformation
+dsacls 'OU=Staff,DC=corp,DC=example,DC=com' > 'C:\LabEvidence\Stage3\staff-ou-acl.txt'
+
+SAVE AS C:\LabEvidence\Stage3\test-record.txt AFTER THE TEST
+Test identity: 
+Target account: 
+Action: 
+Time and time zone: 
+Observed console response: 
+Observed account setting after reset: 
+Evidence file names: 
+Follow-up if the operation did not complete: 
+
+Keep passwords, password hints, and recovery secrets out of every evidence file.
+
+Verified course plan date: 2026-11-04

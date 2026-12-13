@@ -1,0 +1,58 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 32: Update process
+Resource: Update Window Completion Checklist
+Purpose: Provide a concise pass-through checklist for performing the controlled update workflow consistently.
+
+BEFORE THE WINDOW
+[ ] Record the exact date, time zone, start time, and finish time.
+[ ] Identify the intended server by its exact computer name.
+[ ] Record the configured update source.
+[ ] Define the approved update category and exclusions.
+[ ] Confirm that the account is authorized to install updates.
+[ ] Record the current server edition and lab licensing description.
+[ ] Define success criteria, restart permission, and installation cutoff.
+[ ] Record the approved recovery reference.
+
+PRE-UPDATE CHECK
+[ ] Create the evidence directory.
+[ ] Start the pre-update transcript.
+[ ] Capture date and time zone.
+[ ] Capture product, display version, and full build.
+[ ] Capture computer name and last boot time.
+[ ] Capture recent update identifiers.
+[ ] Capture system-drive free space.
+[ ] Repeat one existing known-good server-function test.
+[ ] Stop the pre-update transcript.
+[ ] Decide whether conditions are acceptable to proceed.
+
+INSTALLATION
+[ ] Open SConfig.
+[ ] Select Install updates.
+[ ] Select Recommended quality updates only.
+[ ] Record the scan result and offered updates.
+[ ] Compare every offered update with the approved scope.
+[ ] Select all permitted updates or a specific permitted update.
+[ ] Record installation start and finish times.
+[ ] Record the result of every selected update.
+[ ] Complete a required restart inside the window.
+
+VERIFICATION
+[ ] Start the post-update transcript.
+[ ] Capture the new timestamp and time zone.
+[ ] Capture the post-update product and full build.
+[ ] Capture computer name and last boot time.
+[ ] Capture recent update identifiers.
+[ ] Stop the post-update transcript.
+[ ] Rescan the same configured source and update category.
+[ ] Record remaining applicable updates or the no-applicable-updates result.
+[ ] Repeat the known-good server-function test.
+[ ] Compare with Microsoft published release information if the brief requires it.
+
+CLOSURE
+[ ] Record the actual start and finish times.
+[ ] Record both evidence file paths.
+[ ] Record exceptions and unfinished work.
+[ ] Assign an owner and date for required follow-up.
+[ ] Select an evidence-supported final status.
+[ ] Do not mark the window complete without post-update verification.
+
+Verified course plan date: 2026-11-04

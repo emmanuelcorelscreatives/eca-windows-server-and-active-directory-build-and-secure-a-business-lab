@@ -1,0 +1,28 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 48: Guided build: Capstone business administration
+Resource: Capstone acceptance and decision sheets
+Purpose: Record claims, observations, corrections, and repeated checks without assuming a passing result.
+
+ACCEPTANCE SHEET — copy one row per check.
+ID | Expected condition | Observed result or error | Machine | Signed-in account | Checked at, with time zone | Evidence path | Pass, fail, or not tested | Related configuration path | Retest path
+A01 | Domain and controller match inventory | [observe] | DC1 | [account] | [time] | [path] | [status] | [path] | [path]
+A02 | Controller services and basic DNS diagnostic meet the documented baseline | [observe] | DC1 | [account] | [time] | [path] | [status] | [path] | [path]
+A03 | Client resolves DC1 through its intended DNS server | [observe] | WKS1 | [account] | [time] | [path] | [status] | [path] | [path]
+A04 | Client secure channel test succeeds | [observe] | WKS1 | [account] | [time] | [path] | [status] | [path] | [path]
+A05 | Intended workstation computer policy is effective | [observe] | WKS1 | [account] | [time] | [path] | [status] | [path] | [path]
+A06 | Finance test account can create a test file in the approved Finance path | [observe] | WKS1 | [account] | [time] | [path] | [status] | [path] | [path]
+A07 | Sales test account cannot create that file in the Finance path | [observe] | WKS1 | [account] | [time] | [path] | [status] | [path] | [path]
+A08 | Earlier isolated restore has a restore log and specified post-recovery checks | [observe] | [machine] | [account] | [time] | [path] | [status] | [path] | [path]
+
+DECISION RECORD — repeat for each revision.
+Decision ID: [number]
+Time and author: [record]
+Observed problem: [specific result and evidence path]
+Expected condition: [specific acceptance row]
+Configuration before: [record]
+Change made and reason: [record]
+Configuration after: [record]
+Tests affected: [IDs]
+Retest observations and paths: [record]
+Remaining limit or follow-up: [record]
+
+Verified course plan date: 2026-11-04

@@ -1,0 +1,27 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 30: Guided build: File services and access
+Resource: Stage5-test-record.txt
+Purpose: Record each observed client action against its expected matrix result and correlate any relevant server audit event.
+
+Lab server: FS1
+Client: ____________________
+Test window start, server local time: ____________________
+Configuration files saved under: C:\LabEvidence
+
+Account | Path and action | Expected | Observed result or exact error | Client time | Server event ID and record number, if matched
+TRAINING\fin.test | Read \\FS1\Finance\finance-sample.txt | Allowed | __________ | __________ | __________
+TRAINING\fin.test | Create \\FS1\Finance\fin-access-test.txt | Allowed | __________ | __________ | __________
+TRAINING\fin.test | Read \\FS1\Operations\operations-sample.txt | Denied | __________ | __________ | __________
+TRAINING\fin.test | Read \\FS1\Shared\shared-sample.txt | Allowed | __________ | __________ | __________
+TRAINING\fin.test | Create \\FS1\Shared\fin-write-test.txt | Denied | __________ | __________ | __________
+TRAINING\ops.test | Read \\FS1\Operations\operations-sample.txt | Allowed | __________ | __________ | __________
+TRAINING\ops.test | Create \\FS1\Operations\ops-access-test.txt | Allowed | __________ | __________ | __________
+TRAINING\ops.test | Read \\FS1\Finance\finance-sample.txt | Denied | __________ | __________ | __________
+TRAINING\ops.test | Read \\FS1\Shared\shared-sample.txt | Allowed | __________ | __________ | __________
+TRAINING\ops.test | Create \\FS1\Shared\ops-write-test.txt | Denied | __________ | __________ | __________
+
+Account and group checks: fin.test __________; ops.test __________.
+Configuration compared with matrix: __________.
+Unmatched or absent audit event, if any: __________.
+Keep observed errors verbatim. A connection failure is not evidence that a share permission denied access. Do not record a missing event as a matched event.
+
+Verified course plan date: 2026-11-04

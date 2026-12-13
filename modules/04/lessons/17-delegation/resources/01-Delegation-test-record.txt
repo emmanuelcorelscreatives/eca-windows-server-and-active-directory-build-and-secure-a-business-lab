@@ -1,0 +1,77 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 17: Delegation
+Resource: Delegation test record
+Purpose: Record the granted task, its scope, and evidence from permitted and prohibited tests without storing passwords.
+
+DELEGATION TEST RECORD
+
+CHANGE DETAILS
+Date and time:
+Domain: corp.contoso.com
+Authorizing account:
+Target organizational unit: OU=Users,OU=Staff,OU=Corp,DC=corp,DC=contoso,DC=com
+Delegated role group: CORP\GG-Helpdesk-PasswordReset
+Controlled delegate account: CORP\helpdesk.jordan
+Selected wizard task: Reset user passwords and force password change at next logon
+Change reference:
+
+PRE-CHECKS
+[ ] The delegate is not a member of Domain Admins.
+[ ] The delegate is not a member of Account Operators.
+[ ] The role group is not nested in a privileged administrative group.
+[ ] Ava Morgan is an ordinary user in Staff\Users.
+[ ] Noah Patel is an ordinary user outside the delegated organizational unit.
+[ ] Administrative and delegate consoles will use separate security contexts.
+
+IDENTITY EVIDENCE
+Command: whoami
+Expected identity: corp\helpdesk.jordan
+Actual identity:
+Evidence reference:
+
+TEST 1 — PERMITTED TASK INSIDE SCOPE
+Target: Ava Morgan
+Location: Corp\Staff\Users
+Action: Reset password and require password change at next sign-in
+Expected result: Allow
+Actual result:
+Password-reset confirmation observed: Yes / No
+Required password change observed: Yes / No
+Successful sign-in after password change: Yes / No
+Evidence reference:
+
+TEST 2 — UNRELATED TASK INSIDE SCOPE
+Requested object: Boundary Test
+Requested user logon name: boundary.test
+Location: Corp\Staff\Users
+Action: Create a user account
+Expected result: Deny
+Actual result:
+Access-denied result observed: Yes / No
+Container refreshed: Yes / No
+Boundary Test object absent after refresh: Yes / No
+Evidence reference:
+
+TEST 3 — PERMITTED TASK OUTSIDE SCOPE
+Target: Noah Patel
+Location: Corp\Contractors\Users
+Action: Reset password
+Expected result: Deny
+Actual result:
+Access-denied result observed: Yes / No
+Evidence reference:
+
+PASS CRITERIA
+[ ] Test 1 is allowed.
+[ ] Test 2 is denied and no user object is created.
+[ ] Test 3 is denied.
+[ ] No temporary or final password appears in this record.
+[ ] Unexpected permissions or group memberships have been corrected.
+[ ] All tests were repeated after any correction.
+
+FINAL RESULT
+Pass / Fail:
+The delegate's intended task is separated from unrelated administration: Yes / No
+Recorded by:
+Review notes:
+
+Verified course plan date: 2026-11-04

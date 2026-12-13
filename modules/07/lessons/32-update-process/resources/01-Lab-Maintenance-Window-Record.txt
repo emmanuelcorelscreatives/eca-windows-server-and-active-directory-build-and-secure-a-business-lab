@@ -1,0 +1,88 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 32: Update process
+Resource: Lab Maintenance Window Record
+Purpose: Record the update decision, execution results, and verification evidence for one Windows Server maintenance window.
+
+WINDOW IDENTIFICATION
+Change or activity reference:
+Server name:
+Server role:
+Maintenance date:
+Time zone:
+Planned start:
+Planned finish:
+Authorized by:
+Operator:
+
+SCOPE AND DECISION
+Reason for maintenance:
+Configured update source:
+Selected update category: Recommended quality updates only
+Approved scope: Install all applicable recommended quality updates offered by the server's configured update source.
+Exclusions: No feature upgrade, edition change, driver update, role change, or application upgrade.
+Expected service impact:
+Restart allowed: Yes / No
+Installation cutoff:
+Recovery reference:
+
+SUCCESS CRITERIA
+[ ] Approved updates install successfully, or the scan reports no applicable updates.
+[ ] Any required restart completes inside the maintenance window.
+[ ] Post-update build and installed-update evidence are recorded.
+[ ] A second scan is completed against the same source and category.
+[ ] The existing known-good server-function test passes after maintenance.
+
+PRE-UPDATE EVIDENCE
+Evidence file path:
+Evidence timestamp:
+Time zone:
+Computer name:
+Product name:
+Display version:
+Full build:
+Current edition:
+Last boot time:
+System-drive free space:
+Recent update identifiers:
+Known-good server-function test and result:
+Preconditions acceptable: Yes / No
+Decision to proceed:
+
+UPDATE SCAN AND INSTALLATION
+Scan start time:
+Scan result:
+Offered update identifiers and titles:
+Selected update identifiers:
+Selection method: All / Specific / None
+Installation start time:
+Installation finish time:
+Result for each selected update:
+Restart required: Yes / No
+Restart start time:
+Server available time:
+
+POST-UPDATE VERIFICATION
+Evidence file path:
+Evidence timestamp:
+Computer name:
+Product name:
+Display version:
+Full build:
+Last boot time:
+Recent update identifiers:
+Second scan time:
+Second scan source:
+Second scan category: Recommended quality updates only
+Second scan result:
+Microsoft published-release comparison required: Yes / No
+Published build and update identifier checked:
+Known-good server-function retest and result:
+
+CLOSURE
+Actual maintenance start:
+Actual maintenance finish:
+Exceptions or remaining updates:
+Follow-up owner and date:
+Final status: Complete / Complete with no applicable updates / Partial / Deferred / Failed
+Final notes:
+
+Verified course plan date: 2026-11-04

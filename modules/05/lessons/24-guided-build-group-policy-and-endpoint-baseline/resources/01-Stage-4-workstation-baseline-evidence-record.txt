@@ -1,0 +1,41 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 24: Guided build: Group Policy and endpoint baseline
+Resource: Stage 4 workstation baseline evidence record
+Purpose: Record the planned scope, configured policy, actual client result, and observed behavior without treating expected outcomes as completed tests.
+
+WORKSTATION BASELINE EVIDENCE RECORD
+
+Lab domain: ____________________
+Workstation name: ____________________
+Computer account organizational unit: ____________________
+Date and time of test: ____________________
+
+Stage 4 requirement 1 — inactivity limit
+Intended value in seconds: ____________________
+Baseline policy name and configured value: ____________________
+Competing policy name and configured value, if present: ____________________
+Link locations and link orders: ____________________
+Client report: effective value: ____________________
+Client report: winning policy: ____________________
+Idle test start and end times: ____________________
+Observed lock and credential prompt: ____________________
+Earlier screen-saver or display-power action observed: ____________________
+
+Stage 4 requirement 2 — sign-in message title
+Intended title: ____________________
+Client report value and winning policy: ____________________
+Title observed before sign-in: ____________________
+
+Stage 4 requirement 3 — sign-in message text
+Intended text: ____________________
+Client report value and winning policy: ____________________
+Text observed before sign-in: ____________________
+
+Policy refresh command and actual response: ____________________
+Client report path: ____________________
+Computer name and processing time shown in report: ____________________
+Policy security filtering and enforced status: ____________________
+Policy backup location and description: ____________________
+Any difference between intended and observed values: ____________________
+Unperformed or unconfirmed checks: ____________________
+
+Verified course plan date: 2026-11-04

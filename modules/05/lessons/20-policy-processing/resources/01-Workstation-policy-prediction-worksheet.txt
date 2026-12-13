@@ -1,0 +1,11 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 20: Policy processing
+Resource: Workstation policy prediction worksheet
+Purpose: Practice predicting one computer setting from supplied GPO links and conditions.
+
+For each case, record: computer account; OU path; setting; candidate GPO links and their locations; link enabled or disabled; blocked inheritance; enforced links; applicability to this computer; configured value in each applicable GPO; predicted value; supplying GPO. Work from scope to precedence. Treat Not Configured as no value supplied by that GPO, not as Disabled.
+
+Practice case: Domain ad.example contains Workstations, which contains Sales. WS-SALES-01 is in Sales. The setting is Computer Configuration > Administrative Templates > Windows Components > AutoPlay Policies > Turn off Autoplay. Domain AutoPlay is linked at the domain and sets Enabled, on all drives. Workstation AutoPlay is linked at Workstations and sets Disabled. Sales Trial is linked at Sales and sets Enabled. All links are enabled; all three GPOs can apply to the computer; inheritance is not blocked; none is enforced. Predict the value and supplying GPO. Then change only Sales Trial’s setting to Not Configured and predict again.
+
+Answer key: Initially Enabled, supplied by Sales Trial, because its applicable child-OU link has precedence over the conflicting ordinary inherited links. After Sales Trial is Not Configured, Disabled, supplied by Workstation AutoPlay, is the highest-precedence remaining configured value for this setting.
+
+Verified course plan date: 2026-11-04

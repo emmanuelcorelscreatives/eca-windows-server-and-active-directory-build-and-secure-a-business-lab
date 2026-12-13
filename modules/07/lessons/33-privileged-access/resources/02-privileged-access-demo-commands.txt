@@ -1,0 +1,21 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 33: Privileged access
+Resource: privileged-access-demo-commands.txt
+Purpose: Collects the exact verification, test, and cleanup commands used in the demonstration.
+
+# Run in the normal Windows PowerShell window
+whoami
+New-Item -ItemType Directory -Path "C:\Program Files\PrivilegedTaskDemo"
+
+# Run in Administrator: Windows PowerShell after entering the assigned privileged credentials
+whoami
+whoami /groups
+New-Item -ItemType Directory -Path "C:\Program Files\PrivilegedTaskDemo"
+Set-Content -Path "C:\Program Files\PrivilegedTaskDemo\admin-check.txt" -Value "Created during the privileged-access lab."
+Get-Content -Path "C:\Program Files\PrivilegedTaskDemo\admin-check.txt"
+Remove-Item -Path "C:\Program Files\PrivilegedTaskDemo" -Recurse -Force
+Test-Path -Path "C:\Program Files\PrivilegedTaskDemo"
+
+# Run in the original normal Windows PowerShell window after closing the elevated window
+whoami
+
+Verified course plan date: 2026-11-04

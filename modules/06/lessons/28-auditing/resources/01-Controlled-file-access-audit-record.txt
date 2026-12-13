@@ -1,0 +1,20 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 28: Auditing
+Resource: Controlled file-access audit record
+Purpose: Record the configuration, one authorized read, and the matching server event without substituting an assumed result.
+
+Audit question: Did the authorized test account read one test file through the lab share?
+File server: __________  Share name: __________  Confirmed local share path: __________
+Test file, local path: __________  Test file, network path: __________
+Authorized test account: __________  Client name: __________
+Effective Audit File System setting from auditpol: __________
+File auditing entry: principal __________  type __________  audited right __________
+Client whoami result: __________  Client read command: __________
+Client read time and observed result: __________
+Matching server event: event ID __________  event time __________  record number __________
+Event Computer: __________  Subject account: __________  Object Type: __________
+Object Name: __________  Accesses: __________
+Saved event-record location, restricted to lab administrators: __________
+Conclusion supported by these fields: __________
+Follow-up if no matching event: recheck effective server audit policy; file auditing entry; client identity; successful read; server Security log and test time.
+
+Verified course plan date: 2026-11-04

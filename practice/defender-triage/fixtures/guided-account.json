@@ -1,0 +1,74 @@
+{
+  "fictional": true,
+  "attempt": {
+    "at": "2026-12-10T10:15:00Z",
+    "host": "DEF-CL",
+    "domain": "defender.example.test",
+    "account": "case.reader",
+    "logon_type": 2
+  },
+  "events": [
+    {
+      "at": "2026-12-10T09:50:00Z",
+      "host": "DEF-CL",
+      "domain": "defender.example.test",
+      "account": "case.reader",
+      "logon_type": 2,
+      "record": 898,
+      "id": 4625,
+      "status": "0xC000006E",
+      "substatus": "0xC0000072"
+    },
+    {
+      "at": "2026-12-10T10:15:00Z",
+      "host": "DEF-DC",
+      "domain": "defender.example.test",
+      "account": "case.reader",
+      "logon_type": 2,
+      "record": 899,
+      "id": 4625,
+      "status": "0xC000006E",
+      "substatus": "0xC0000072"
+    },
+    {
+      "at": "2026-12-10T10:15:00Z",
+      "host": "DEF-CL",
+      "domain": "defender.example.test",
+      "account": "other.reader",
+      "logon_type": 2,
+      "record": 900,
+      "id": 4625,
+      "status": "0xC000006E",
+      "substatus": "0xC0000072"
+    },
+    {
+      "at": "2026-12-10T10:15:00Z",
+      "host": "DEF-CL",
+      "domain": "defender.example.test",
+      "account": "case.reader",
+      "logon_type": 2,
+      "record": 901,
+      "id": 4625,
+      "status": "0xC000006E",
+      "substatus": "0xC0000072"
+    }
+  ],
+  "directory": {
+    "at": "2026-12-10T10:15:30Z",
+    "host": "DEF-DC",
+    "domain": "defender.example.test",
+    "account": "case.reader",
+    "enabled": false,
+    "locked": false
+  },
+  "client": {
+    "at": "2026-12-10T11:15:25+01:00",
+    "host": "DEF-CL",
+    "domain": "defender.example.test",
+    "dns_server": "192.0.2.10",
+    "srv_target": "def-dc.defender.example.test",
+    "discovery_dc": "DEF-DC",
+    "offset_seconds": -4,
+    "effective_logon_right": "ALLOW"
+  }
+}

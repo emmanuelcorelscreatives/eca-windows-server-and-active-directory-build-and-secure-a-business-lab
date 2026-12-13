@@ -1,0 +1,66 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 6: Guided build: Business lab and server baseline
+Resource: Stage 1 host and guest commands
+Purpose: Reproduce the isolated Hyper-V build and save observed configuration and connection results.
+
+Run host commands in elevated Windows PowerShell. Use licensed or otherwise permitted installation images; the commands assume you have placed the actual images at C:\LabMedia\Server2025.iso and C:\LabMedia\Win11Pro.iso. Do not rerun creation commands against machines or a switch that already exist.
+
+HOST — PRECHECK
+# Windows client host: query the optional feature below. On a Windows Server host, use Get-WindowsFeature Hyper-V instead.
+Get-WindowsOptionalFeature -Online -FeatureName Microsoft-Hyper-V
+Get-CimInstance Win32_ComputerSystem | Select-Object TotalPhysicalMemory
+Get-Volume -DriveLetter C | Select-Object DriveLetter,SizeRemaining
+Test-Path C:\LabMedia\Server2025.iso
+Test-Path C:\LabMedia\Win11Pro.iso
+New-Item -ItemType Directory -Path C:\LabVMs,C:\LabRecords -Force
+
+HOST — STOP GATES BEFORE CREATION
+All commands below are examples for a fresh, disposable lab, not a rerunnable deployment script. Stop on any error; do not continue after a partial build.
+Confirm both ISO Test-Path results are True and check guest OS licensing/edition and host capacity. Windows 11 requires a supported Generation 2/Secure Boot/vTPM configuration; never bypass hardware requirements.
+Inspect Get-VMSwitch, Get-VM, Get-VMNetworkAdapter -All and existing C:\LabVMs paths. If LAB-PRIVATE, either VM, or either VHDX already exists, stop and reconcile its owner/state; do not delete or overwrite it.
+The Stage 1 planned names are Hyper-V names. In each fresh guest, set the approved Windows name to LAB-DC1 or LAB-CL1 before Stage 2, restart under console access, and verify hostname.
+Inspect host/guest IPv4 AND IPv6 adapters/routes, forwarding, bridges and Internet Connection Sharing. A private switch is necessary but does not alone prove all alternate paths are absent. Never change host production networking to make this example fit.
+No NAT, external switch or default gateway is needed here. Acquire approved installation/update media separately; do not temporarily bridge this AD lab to a real network.
+
+HOST — CREATE AND INSPECT
+New-VMSwitch -Name LAB-PRIVATE -SwitchType Private
+Get-VMSwitch -Name LAB-PRIVATE | Select-Object Name,SwitchType
+New-VM -Name LAB-DC1 -Generation 2 -MemoryStartupBytes 4GB -NewVHDPath C:\LabVMs\LAB-DC1.vhdx -NewVHDSizeBytes 80GB -Path C:\LabVMs -SwitchName LAB-PRIVATE
+Set-VMProcessor -VMName LAB-DC1 -Count 2
+New-VM -Name LAB-CL1 -Generation 2 -MemoryStartupBytes 4GB -NewVHDPath C:\LabVMs\LAB-CL1.vhdx -NewVHDSizeBytes 80GB -Path C:\LabVMs -SwitchName LAB-PRIVATE
+Set-VMProcessor -VMName LAB-CL1 -Count 2
+Set-VMKeyProtector -VMName LAB-CL1 -NewLocalKeyProtector
+Enable-VMTPM -VMName LAB-CL1
+Add-VMDvdDrive -VMName LAB-DC1 -Path C:\LabMedia\Server2025.iso
+Set-VMFirmware -VMName LAB-DC1 -FirstBootDevice (Get-VMDvdDrive -VMName LAB-DC1)
+Add-VMDvdDrive -VMName LAB-CL1 -Path C:\LabMedia\Win11Pro.iso
+Set-VMFirmware -VMName LAB-CL1 -FirstBootDevice (Get-VMDvdDrive -VMName LAB-CL1)
+Get-VMNetworkAdapter -VMName LAB-DC1,LAB-CL1 | Select-Object VMName,Name,SwitchName
+
+GUEST — RUN IN EACH GUEST’S ELEVATED POWERSHELL
+Get-NetAdapter
+Check the connected adapter alias before entering an address. These commands use Ethernet; substitute the actual alias if different.
+LAB-DC1: New-NetIPAddress -InterfaceAlias Ethernet -IPAddress 10.50.10.10 -PrefixLength 24
+LAB-CL1: New-NetIPAddress -InterfaceAlias Ethernet -IPAddress 10.50.10.20 -PrefixLength 24
+Inspect existing rules first; create the scoped echo rule only if absent and approved. Do not disable any firewall.
+Both guests: New-NetFirewallRule -DisplayName 'Lab IPv4 echo' -Direction Inbound -Action Allow -Protocol ICMPv4 -IcmpType 8 -RemoteAddress 10.50.10.0/24
+LAB-DC1: ping 10.50.10.20
+LAB-CL1: ping 10.50.10.10
+
+SAVE ACTUAL EVIDENCE — RUN THE HOST BLOCK ON THE HOST AND THE GUEST BLOCK IN EACH GUEST
+Host:
+Get-VMSwitch -Name LAB-PRIVATE | Select-Object Name,SwitchType | Out-File C:\LabRecords\switch.txt
+Get-VMNetworkAdapter -VMName LAB-DC1,LAB-CL1 | Select-Object VMName,Name,SwitchName | Out-File C:\LabRecords\adapters.txt
+Get-VM -Name LAB-DC1,LAB-CL1 | Select-Object Name,State,Generation,MemoryStartup | Out-File C:\LabRecords\machines.txt
+Get-VMProcessor -VMName LAB-DC1,LAB-CL1 | Select-Object VMName,Count | Out-File C:\LabRecords\processors.txt
+Each guest:
+New-Item -ItemType Directory -Path C:\LabEvidence -Force
+Get-NetIPConfiguration | Out-File C:\LabEvidence\ip-configuration.txt
+Get-NetRoute -DestinationPrefix 0.0.0.0/0 -ErrorAction SilentlyContinue | Out-File C:\LabEvidence\ipv4-default-route.txt
+LAB-DC1: ping 10.50.10.20 | Out-File C:\LabEvidence\ping-peer.txt
+LAB-CL1: ping 10.50.10.10 | Out-File C:\LabEvidence\ping-peer.txt
+Also collect Get-NetRoute -AddressFamily IPv6 and inspect every enabled guest adapter and host switch attachment.
+An empty default-route file records no matching IPv4 route from that query, not proof of IPv6 isolation or the absence of a second adapter. Inspect the guest screen as well before marking the check complete.
+
+Technical references: ([learn.microsoft.com](https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/get-started/install-hyper-v?utm_source=openai))
+
+Verified course plan date: 2026-11-04

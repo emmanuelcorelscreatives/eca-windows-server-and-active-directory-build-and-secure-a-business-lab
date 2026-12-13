@@ -1,0 +1,12 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 7: Challenge and review: Business lab and server baseline
+Resource: Progressive hints and annotated example solution
+Purpose: Provide help without replacing the student's before-and-after measurements.
+
+HINT 1 — Name the failed acceptance condition: boundary, address connectivity, or time. Record the mismatch before editing a setting.
+HINT 2 — For a boundary problem, inspect every virtual adapter on both machines. For a guest-network problem, compare the live adapter and address configurations with the inventory.
+HINT 3 — If addresses appear plausible but the machines cannot reach each other, compare the two internal-network names character for character. Also record whether the guest firewall may be blocking echo replies; do not mark an unanswered request as proof of isolation.
+HINT 4 — If time appears wrong, compare the host's checked clock, each guest's time zone, and readings collected close together. w32tm /query /source identifies a time-service source; it does not substitute for measuring clock agreement. ([learn.microsoft.com](https://learn.microsoft.com/nb-no/windows-server/networking/windows-time-service/windows-time-service-tools-and-settings?utm_source=openai))
+ANNOTATED EXAMPLE — Seeded fault: LAB-SRV1 Adapter 2 is enabled and attached to NAT while Adapter 1 uses Internal Network BusinessLab. Expected: only the internal adapter enabled. Diagnosis: the extra NAT attachment violates the isolation boundary even if the VMs can reach one another. Correction: shut down LAB-SRV1 cleanly, disable only Adapter 2 in VirtualBox Manager, and retain Adapter 1. Verify by inspecting all adapter tabs again, collecting fresh guest adapter/address output, rerunning address tests both ways, and comparing fresh host and guest clock readings. Enter the results actually obtained; the correction by itself is not a substitute for those results.
+Keep the original inventory, a record of the enabled NAT setting, the reason for disabling it, the corrected inventory, command outputs, collection times, and any remaining limitation.
+
+Verified course plan date: 2026-11-04

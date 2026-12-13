@@ -1,0 +1,7 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 13: Challenge and review: Active Directory and DNS
+Resource: Technical references
+Purpose: Backstage factual reference for the lesson’s Windows commands and authentication distinction.
+
+Microsoft Learn: domain controller location and DNS-based discovery. ([learn.microsoft.com](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/dc-locator?utm_source=openai)) Microsoft Learn: verifying controller service records. ([learn.microsoft.com](https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/verify-srv-dns-records-have-been-created?utm_source=openai)) Microsoft Learn: DNS client address commands and DNS query parameters. ([learn.microsoft.com](https://learn.microsoft.com/en-us/powershell/module/dnsclient/get-dnsclientserveraddress?utm_source=openai)) Microsoft Learn: forced controller discovery and clearing the DNS resolver cache. ([learn.microsoft.com](https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/domain-joined-machines-cannot-detect-domain-profile?utm_source=openai)) Microsoft Learn: cached domain sign-in, account identity, and ticket inspection. ([learn.microsoft.com](https://learn.microsoft.com/en-us/troubleshoot/windows-server/user-profiles-and-logon/cached-domain-logon-information?utm_source=openai))
+
+Verified course plan date: 2026-11-04

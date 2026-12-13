@@ -1,0 +1,17 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 35: Baseline review
+Resource: Example file-server baseline
+Purpose: An explicitly illustrative comparison target for the walkthrough; replace it with the approved record for your own lab.
+
+EXAMPLE PLAN — not an observation of a running server
+Server name: FS01
+Role: Member file server
+Domain: corp.example
+Management access: Remote Desktop disabled
+Firewall: Domain profile enabled for the domain-authenticated lab connection
+Business shares expected: Departments; Shared
+Approved administrative group named in this example: CORP\Server Admins
+Other approved administrative entries: Consult the lab's existing administrative-access record; do not infer approval from this abbreviated example.
+Share paths and access: Consult the lab's existing file-access record before judging paths or rights.
+
+
+Verified course plan date: 2026-11-04

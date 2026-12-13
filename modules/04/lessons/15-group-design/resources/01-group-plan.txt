@@ -1,0 +1,41 @@
+Windows Server and Active Directory: Build and Secure a Business Lab — Lesson 15: Group design
+Resource: group-plan.txt
+Purpose: Completed example plan for tracing staff roles to intended resource access.
+
+Training lab group plan
+
+Staff
+ava.chen | Sales
+ben.ortiz | Sales
+cora.patel | Finance
+dev.reed | Finance
+eli.brooks | Office support
+
+Requested access
+Sales folder | Sales: Modify | Office support: Read
+Finance folder | Finance: Modify | Office support: Read
+Reference folder | all three roles: Read
+Other staff-role access: not requested
+
+Role groups (Global, Security)
+GG_Sales_Staff | ava.chen, ben.ortiz
+GG_Finance_Staff | cora.patel, dev.reed
+GG_Office_Support | eli.brooks
+
+Access groups (Domain Local, Security)
+DL_Sales_Modify | GG_Sales_Staff
+DL_Sales_Read | GG_Office_Support
+DL_Finance_Modify | GG_Finance_Staff
+DL_Finance_Read | GG_Office_Support
+DL_Reference_Read | GG_Sales_Staff, GG_Finance_Staff, GG_Office_Support
+
+Intended resource assignments
+Sales folder | DL_Sales_Modify: Modify | DL_Sales_Read: Read
+Finance folder | DL_Finance_Modify: Modify | DL_Finance_Read: Read
+Reference folder | DL_Reference_Read: Read
+
+Review: cora.patel -> Finance Modify + Reference Read; no planned Sales path
+Change check: if cora.patel moves to Sales, remove from GG_Finance_Staff and add to GG_Sales_Staff
+Exception check: record scope, owner, and review date before requesting extra access
+
+Verified course plan date: 2026-11-04
